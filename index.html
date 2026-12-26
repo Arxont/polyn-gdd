@@ -274,14 +274,14 @@
 <h3 lang="ru">Ориентиры</h3><h3 lang="uk">Орієнтири</h3><h3 lang="en">Design guidelines</h3>
 <div lang="ru">
 <ul>
-<li><b>Референсы:</b> Surroundead, Alien Swarm, S.T.A.L.K.E.R., Project Zomboid.</li>
+<li><b>Референсы:</b> Surroundead, Alien Swarm, S.T.A.L.K.E.R., Project Zomboid, <a href="https://store.steampowered.com/app/5639770/PESTBOUND/" target="_blank" rel="noopener">PESTBOUND</a>.</li>
 <li><b>Тон:</b> между хоррором и боевиком. Возраст 16+.</li>
 <li><b>Ограничения:</b> не заданы (команда, сроки, бюджет, монетизация).</li>
 <li><b>Цель:</b> короткие насыщенные вылазки до 30 минут, связанные общей прогрессией базы и персонажей.</li>
 </ul>
 </div><div lang="uk">
 <ul>
-<li><b>Референси:</b> Surroundead, Alien Swarm, S.T.A.L.K.E.R., Project Zomboid.</li>
+<li><b>Референси:</b> Surroundead, Alien Swarm, S.T.A.L.K.E.R., Project Zomboid, <a href="https://store.steampowered.com/app/5639770/PESTBOUND/" target="_blank" rel="noopener">PESTBOUND</a>.</li>
 <li><b>Тон:</b> між горором і бойовиком. Вік 16+.</li>
 <li><b>Обмеження:</b> не задано (команда, терміни, бюджет, монетизація).</li>
 <li><b>Мета:</b> короткі насичені вилазки до 30 хвилин, пов'язані спільною прогресією бази й персонажів.</li>
@@ -289,7 +289,7 @@
 </div>
 <div lang="en">
 <ul>
-<li><b>References:</b> Surroundead, Alien Swarm, S.T.A.L.K.E.R., Project Zomboid.</li>
+<li><b>References:</b> Surroundead, Alien Swarm, S.T.A.L.K.E.R., Project Zomboid, <a href="https://store.steampowered.com/app/5639770/PESTBOUND/" target="_blank" rel="noopener">PESTBOUND</a>.</li>
 <li><b>Tone:</b> between horror and action. Age 16+.</li>
 <li><b>Restrictions:</b> none set (team, deadlines, budget, monetization).</li>
 <li><b>Goal:</b> short, dense runs of up to 30 minutes tied together by base and character progression.</li>
@@ -300,14 +300,16 @@
 <ul>
 <li><b>Победа:</b> выполнены все задачи квеста.</li>
 <li><b>Поражение:</b> погиб весь отряд или провалена задача (полное или частичное).</li>
-<li><b>Переходы:</b> задачи идут по порядку; следующая открывается, когда выполнена предыдущая. Между локациями — база <span class="status plan">план</span>.</li>
+<li><b>Переходы:</b> задачи идут по порядку; следующая открывается, когда выполнена предыдущая. Между миссиями отряд возвращается на базу <span class="status plan">план</span>.</li>
+<li><b>База</b> <span class="status plan">план</span>: хаб игроков; торговцы оружием, расходниками, мебелью и дизайном (2 локации); персонаж, который выдаёт задания на миссии.</li>
 <li><b>Фокус:</b> бой отрядом и выживание.</li>
 </ul>
 </div><div lang="uk">
 <ul>
 <li><b>Перемога:</b> виконано всі завдання квесту.</li>
 <li><b>Поразка:</b> загинув увесь загін або провалено завдання (повна чи часткова).</li>
-<li><b>Переходи:</b> завдання йдуть по черзі; наступне відкривається, коли виконано попереднє. Між локаціями — база <span class="status plan">план</span>.</li>
+<li><b>Переходи:</b> завдання йдуть по черзі; наступне відкривається, коли виконано попереднє. Між місіями загін повертається на базу <span class="status plan">план</span>.</li>
+<li><b>База</b> <span class="status plan">план</span>: хаб гравців; торговці зброєю, витратними матеріалами, меблями та дизайном (2 локації); персонаж, який видає завдання на місії.</li>
 <li><b>Фокус:</b> бій загоном і виживання.</li>
 </ul>
 </div>
@@ -315,7 +317,8 @@
 <ul>
 <li><b>Winning:</b> all quest objectives complete.</li>
 <li><b>Losing:</b> the whole squad is dead or an objective has failed (full or partial).</li>
-<li><b>Level transitions:</b> objectives run in order; the next opens when the previous is done. The base sits between locations <span class="status plan">planned</span>.</li>
+<li><b>Level transitions:</b> objectives run in order; the next opens when the previous is done. Between missions the squad returns to the base <span class="status plan">planned</span>.</li>
+<li><b>Base</b> <span class="status plan">planned</span>: a player hub; traders selling weapons, consumables, furniture and decor (2 locations); a character who hands out missions.</li>
 <li><b>Focus:</b> squad combat and survival.</li>
 </ul>
 </div>
@@ -323,7 +326,11 @@
 <div class="flow">
 <pre class="mermaid" lang="ru">
 flowchart TB
-  M["1. Меню"] --&gt;|До Зони| P["3. Вылазка"]
+  M["1. Меню"] --&gt;|До Зони| B["База: хаб игроков"]
+  B --- T1["Торговец оружием"]
+  B --- T2["Торговец расходниками"]
+  B --- T3["Мебель и дизайн, 2 локации"]
+  B --&gt; G["Выдача заданий"] --&gt;|выбор миссии| P["3. Вылазка"]
   M --&gt;|Вийти| Q(["Выход"])
   P --&gt; S1["Хутор"] --&gt; S2["Взлом ворот"] --&gt; S3["Генератор"] --&gt; S4["Оборона 60 с"] --&gt; S5["Артефакт"] --&gt; S6["Болото и Лесовик"] --&gt; V{"4. Весь отряд у буса?"}
   V --&gt;|да| W["5a. Победа"]
@@ -335,11 +342,16 @@ flowchart TB
   Z --&gt;|До меню| M
   W --&gt; E["Итоги"]
   L --&gt; E
+  E --&gt;|На базу| B
   E --&gt;|Ще раз| P
   E --&gt;|До меню| M
     </pre><pre class="mermaid" lang="uk">
 flowchart TB
-  M["1. Меню"] --&gt;|До Зони| P["3. Вилазка"]
+  M["1. Меню"] --&gt;|До Зони| B["База: хаб гравців"]
+  B --- T1["Торговець зброєю"]
+  B --- T2["Торговець витратними матеріалами"]
+  B --- T3["Меблі та дизайн, 2 локації"]
+  B --&gt; G["Видача завдань"] --&gt;|вибір місії| P["3. Вилазка"]
   M --&gt;|Вийти| Q(["Вихід"])
   P --&gt; S1["Хутір"] --&gt; S2["Злам воріт"] --&gt; S3["Генератор"] --&gt; S4["Оборона 60 с"] --&gt; S5["Артефакт"] --&gt; S6["Болото й Лісовик"] --&gt; V{"4. Увесь загін біля буса?"}
   V --&gt;|так| W["5a. Перемога"]
@@ -351,12 +363,17 @@ flowchart TB
   Z --&gt;|До меню| M
   W --&gt; E["Підсумки"]
   L --&gt; E
+  E --&gt;|На базу| B
   E --&gt;|Ще раз| P
   E --&gt;|До меню| M
     </pre>
 <pre class="mermaid" lang="en">
 flowchart TB
-  M["1. Menu"] --&gt;|To the Zone| P["3. Run"]
+  M["1. Menu"] --&gt;|To the Zone| B["Base: player hub"]
+  B --- T1["Weapons trader"]
+  B --- T2["Consumables trader"]
+  B --- T3["Furniture and decor, 2 locations"]
+  B --&gt; G["Mission giver"] --&gt;|pick a mission| P["3. Run"]
   M --&gt;|Quit| Q(["Exit"])
   P --&gt; S1["Farmstead"] --&gt; S2["Hack the gate"] --&gt; S3["Generator"] --&gt; S4["Hold 60 s"] --&gt; S5["Artifact"] --&gt; S6["Swamp and Lisovyk"] --&gt; V{"4. Whole squad at the van?"}
   V --&gt;|yes| W["5a. Win"]
@@ -368,6 +385,7 @@ flowchart TB
   Z --&gt;|To menu| M
   W --&gt; E["Results"]
   L --&gt; E
+  E --&gt;|To base| B
   E --&gt;|Again| P
   E --&gt;|To menu| M
     </pre>
