@@ -1,13 +1,14 @@
 <!DOCTYPE html>
+
 <html lang="ru">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>«Полин» — Game Design Document</title>
-<meta name="description" content="Game Design Document прототипа «Полин»: тактический шутер с видом сверху и элементами выживания.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600&family=PT+Sans+Narrow:wght@400;700&family=Ruslan+Display&display=swap" rel="stylesheet">
+<meta content="Game Design Document прототипа «Полин»: тактический шутер с видом сверху и элементами выживания." name="description"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600&amp;family=PT+Sans+Narrow:wght@400;700&amp;family=Ruslan+Display&amp;display=swap" rel="stylesheet"/>
 <style>
   :root {
     --bg: #0e110c; --panel: #161a13; --line: #2a3123;
@@ -16,7 +17,7 @@
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
   body { margin: 0; background: var(--bg); color: var(--bone); font: 19px/1.55 "PT Sans Narrow", "Arial Narrow", sans-serif; }
-  body.ru [lang="en"], body.en [lang="ru"] { display: none !important; }
+  body:not(.ru) [lang="ru"], body:not(.uk) [lang="uk"], body:not(.en) [lang="en"] { display: none !important; }
   a { color: var(--gold); }
   h1, h2, h3 { font-family: "Oswald", sans-serif; font-weight: 600; letter-spacing: .02em; line-height: 1.15; }
   h2 { font-size: 40px; margin: 0 0 8px; }
@@ -75,416 +76,471 @@
 </style>
 </head>
 <body class="ru">
-
 <header class="bar">
-  <a class="logo" href="#top">Полин</a>
-  <nav>
-    <a href="#overview"><span lang="ru">Обзор</span><span lang="en">Overview</span></a>
-    <a href="#tech"><span lang="ru">Техника</span><span lang="en">Tech</span></a>
-    <a href="#gameplay"><span lang="ru">Геймплей</span><span lang="en">Gameplay</span></a>
-    <a href="#features"><span lang="ru">Фичи</span><span lang="en">Features</span></a>
-    <a href="#design"><span lang="ru">Дизайн</span><span lang="en">Design</span></a>
-    <a href="#player"><span lang="ru">Игрок</span><span lang="en">Player</span></a>
-    <a href="#rewards"><span lang="ru">Награды</span><span lang="en">Rewards</span></a>
-    <a href="#ui"><span lang="ru">Интерфейс</span><span lang="en">UI</span></a>
-    <a href="#open"><span lang="ru">Вопросы</span><span lang="en">Open questions</span></a>
-  </nav>
-  <div class="langs"><button data-l="ru" class="on">RU</button><button data-l="en">EN</button></div>
+<a class="logo" href="#top">Полин</a>
+<nav>
+<a href="#overview"><span lang="ru">Обзор</span><span lang="uk">Огляд</span><span lang="en">Overview</span></a>
+<a href="#tech"><span lang="ru">Техника</span><span lang="uk">Техніка</span><span lang="en">Tech</span></a>
+<a href="#gameplay"><span lang="ru">Геймплей</span><span lang="uk">Геймплей</span><span lang="en">Gameplay</span></a>
+<a href="#features"><span lang="ru">Фичи</span><span lang="uk">Фічі</span><span lang="en">Features</span></a>
+<a href="#design"><span lang="ru">Дизайн</span><span lang="uk">Дизайн</span><span lang="en">Design</span></a>
+<a href="#player"><span lang="ru">Игрок</span><span lang="uk">Гравець</span><span lang="en">Player</span></a>
+<a href="#rewards"><span lang="ru">Награды</span><span lang="uk">Нагороди</span><span lang="en">Rewards</span></a>
+<a href="#ui"><span lang="ru">Интерфейс</span><span lang="uk">Інтерфейс</span><span lang="en">UI</span></a>
+<a href="#open"><span lang="ru">Вопросы</span><span lang="uk">Питання</span><span lang="en">Open questions</span></a>
+</nav>
+<div class="langs"><button class="on" data-l="ru">RU</button><button data-l="uk">UA</button><button data-l="en">EN</button></div>
 </header>
-
 <!-- ===== HERO / HEADER FIELDS ===== -->
 <div class="hero" id="top">
-  <div class="tag"><span lang="ru">Game Design Document · прототип · рабочее название</span><span lang="en">Game Design Document · prototype · working title</span></div>
-  <h1>Полин</h1>
-  <div class="sub" lang="ru">Тактический шутер с видом сверху и элементами выживания. Отряд выживших идёт через изменившийся постапокалиптический мир, где ожили существа из украинского фольклора.</div>
-  <div class="sub" lang="en">A top-down tactical shooter with survival elements. A squad of survivors crosses a changed post-apocalyptic world where creatures from Ukrainian folklore have come alive.</div>
-  <div class="facts">
-    <div><b lang="ru">Название</b><b lang="en">Game name</b><span lang="ru">«Полин» (рабочее)</span><span lang="en">“Polyn” (working title)</span></div>
-    <div><b lang="ru">Жанр</b><b lang="en">Genre</b><span lang="ru">Тактический шутер, выживание</span><span lang="en">Tactical shooter, survival</span></div>
-    <div><b lang="ru">Игроки</b><b lang="en">Players</b><span lang="ru">1, кооператив</span><span lang="en">1, co-op</span></div>
-    <div><b lang="ru">Платформа</b><b lang="en">Platform</b><span>PC (Windows)</span></div>
-    <div><b lang="ru">Рейтинг</b><b lang="en">Rating</b><span>16+</span></div>
-    <div><b lang="ru">Сессия</b><b lang="en">Session</b><span lang="ru">до 30 минут</span><span lang="en">up to 30 minutes</span></div>
-  </div>
+<div class="tag"><span lang="ru">Game Design Document · прототип · рабочее название</span><span lang="uk">Game Design Document · прототип · робоча назва</span><span lang="en">Game Design Document · prototype · working title</span></div>
+<h1>Полин</h1>
+<div class="sub" lang="ru">Тактический шутер с видом сверху и элементами выживания. Отряд выживших идёт через изменившийся постапокалиптический мир, где ожили существа из украинского фольклора.</div><div class="sub" lang="uk">Тактичний шутер з видом згори та елементами виживання. Загін тих, хто вижив, іде крізь змінений постапокаліптичний світ, де ожили істоти з українського фольклору.</div>
+<div class="sub" lang="en">A top-down tactical shooter with survival elements. A squad of survivors crosses a changed post-apocalyptic world where creatures from Ukrainian folklore have come alive.</div>
+<div class="facts">
+<div><b lang="ru">Название</b><b lang="uk">Назва</b><b lang="en">Game name</b><span lang="ru">«Полин» (рабочее)</span><span lang="uk">«Полин» (робоча)</span><span lang="en">“Polyn” (working title)</span></div>
+<div><b lang="ru">Жанр</b><b lang="uk">Жанр</b><b lang="en">Genre</b><span lang="ru">Тактический шутер, выживание</span><span lang="uk">Тактичний шутер, виживання</span><span lang="en">Tactical shooter, survival</span></div>
+<div><b lang="ru">Игроки</b><b lang="uk">Гравці</b><b lang="en">Players</b><span lang="ru">1, кооператив</span><span lang="uk">1, кооператив</span><span lang="en">1, co-op</span></div>
+<div><b lang="ru">Платформа</b><b lang="uk">Платформа</b><b lang="en">Platform</b><span>PC (Windows)</span></div>
+<div><b lang="ru">Рейтинг</b><b lang="uk">Рейтинг</b><b lang="en">Rating</b><span>16+</span></div>
+<div><b lang="ru">Сессия</b><b lang="uk">Сесія</b><b lang="en">Session</b><span lang="ru">до 30 минут</span><span lang="uk">до 30 хвилин</span><span lang="en">up to 30 minutes</span></div>
 </div>
-
+</div>
 <!-- ===== 1. OVERVIEW ===== -->
 <section id="overview">
-  <h2><span class="num">01</span><span lang="ru">Обзор</span><span lang="en">Overview</span></h2>
-  <div class="stitch"></div>
-
-  <div lang="ru">
-    <p class="lead">Игрок ведёт отряд из четырёх бойцов, переключается между ними на лету и отдаёт приказы остальным. Между вылазками он строит и улучшает базу, крафтит и модифицирует снаряжение.</p>
-    <h3>Игровые элементы</h3>
-    <ul>
-      <li>Бой с видом сверху: прицеливание мышью, огонь, перезарядка, гранаты, умения бойцов.</li>
-      <li>Тактика и микроменеджмент: переключение между бойцами, приказы «стоять / за мной», присед, укрытия, огонь по своим.</li>
-      <li>Выживание: ограниченные расходники, аномалии, раненых нужно поднимать.</li>
-      <li>Исследование: записки, артефакты, сюжетные предметы.</li>
-      <li>База и крафт <span class="status plan">план</span>: постройка и обустройство базы, крафт и модификация оружия.</li>
-    </ul>
-    <h3>Сюжет</h3>
-    <p>Постапокалипсис. Герои — выжившие после катастрофы и их потомки. Они пытаются выжить в мире, который изменился до неузнаваемости: на месте зоны отчуждения на Полесье возникли аномалии и мутанты, похожие на существ из местных легенд.</p>
-    <p>Карта «Хутір Вільшанка» и задание на ней — прототип обычного квеста вне главного сюжета. Отряд идёт за артефактом, который местные зовут «Папороть-цвіт»: пройти хутор, запустить генератор старой насосной, отбиться от проснувшегося роя, забрать артефакт и уйти болотом к бусу.</p>
-  </div>
-  <div lang="en">
-    <p class="lead">The player leads a squad of four, switches between them on the fly and gives orders to the rest. Between runs they build and upgrade a base and craft and modify gear.</p>
-    <h3>Game elements</h3>
-    <ul>
-      <li>Top-down combat: mouse aim, shooting, reloading, grenades, character abilities.</li>
-      <li>Tactics and micromanagement: switching between squad members, “hold / follow” orders, crouching, cover, friendly fire.</li>
-      <li>Survival: limited consumables, anomalies, downed squadmates who must be revived.</li>
-      <li>Exploration: notes, artifacts, story items.</li>
-      <li>Base and crafting <span class="status plan">planned</span>: building and furnishing a base, crafting and modifying weapons.</li>
-    </ul>
-    <h3>Story</h3>
-    <p>Post-apocalypse. The heroes are survivors of a catastrophe and their descendants, trying to stay alive in a world changed beyond recognition: the exclusion zone in Polissia is now full of anomalies and mutants that resemble creatures from local legends.</p>
-    <p>The “Vilshanka Farmstead” map and its mission are a prototype of a regular side quest outside the main story. The squad goes after an artifact the locals call the “Fern Flower”: cross the farmstead, start the old pump station’s generator, fight off the awakened swarm, take the artifact and escape through the swamp to the van.</p>
-  </div>
+<h2><span class="num">01</span><span lang="ru">Обзор</span><span lang="uk">Огляд</span><span lang="en">Overview</span></h2>
+<div class="stitch"></div>
+<div lang="ru">
+<p class="lead">Игрок ведёт отряд из четырёх бойцов, переключается между ними на лету и отдаёт приказы остальным. Между вылазками он строит и улучшает базу, крафтит и модифицирует снаряжение.</p>
+<h3>Игровые элементы</h3>
+<ul>
+<li>Бой с видом сверху: прицеливание мышью, огонь, перезарядка, гранаты, умения бойцов.</li>
+<li>Тактика и микроменеджмент: переключение между бойцами, приказы «стоять / за мной», присед, укрытия, огонь по своим.</li>
+<li>Выживание: ограниченные расходники, аномалии, раненых нужно поднимать.</li>
+<li>Исследование: записки, артефакты, сюжетные предметы.</li>
+<li>База и крафт <span class="status plan">план</span>: постройка и обустройство базы, крафт и модификация оружия.</li>
+</ul>
+<h3>Сюжет</h3>
+<p>Постапокалипсис. Герои — выжившие после катастрофы и их потомки. Они пытаются выжить в мире, который изменился до неузнаваемости: на месте зоны отчуждения на Полесье возникли аномалии и мутанты, похожие на существ из местных легенд.</p>
+<p>Карта «Хутір Вільшанка» и задание на ней — прототип обычного квеста вне главного сюжета. Отряд идёт за артефактом, который местные зовут «Папороть-цвіт»: пройти хутор, запустить генератор старой насосной, отбиться от проснувшегося роя, забрать артефакт и уйти болотом к бусу.</p>
+</div><div lang="uk">
+<p class="lead">Гравець веде загін із чотирьох бійців, перемикається між ними на льоту й віддає накази решті. Між вилазками він будує та покращує базу, крафтить і модифікує спорядження.</p>
+<h3>Ігрові елементи</h3>
+<ul>
+<li>Бій з видом згори: прицілювання мишею, вогонь, перезаряджання, гранати, вміння бійців.</li>
+<li>Тактика й мікроменеджмент: перемикання між бійцями, накази «стояти / за мною», присідання, укриття, вогонь по своїх.</li>
+<li>Виживання: обмежені витратні матеріали, аномалії, поранених треба піднімати.</li>
+<li>Дослідження: записки, артефакти, сюжетні предмети.</li>
+<li>База й крафт <span class="status plan">план</span>: будівництво та облаштування бази, крафт і модифікація зброї.</li>
+</ul>
+<h3>Сюжет</h3>
+<p>Постапокаліпсис. Герої — ті, хто пережив катастрофу, та їхні нащадки. Вони намагаються вижити у світі, що змінився до невпізнання: на місці зони відчуження на Поліссі з'явилися аномалії та мутанти, схожі на істот із місцевих легенд.</p>
+<p>Мапа «Хутір Вільшанка» і завдання на ній — прототип звичайного квесту поза головним сюжетом. Загін іде по артефакт, який місцеві звуть «Папороть-цвіт»: пройти хутір, запустити генератор старої насосної, відбитися від рою, що прокинувся, забрати артефакт і піти болотом до буса.</p>
+</div>
+<div lang="en">
+<p class="lead">The player leads a squad of four, switches between them on the fly and gives orders to the rest. Between runs they build and upgrade a base and craft and modify gear.</p>
+<h3>Game elements</h3>
+<ul>
+<li>Top-down combat: mouse aim, shooting, reloading, grenades, character abilities.</li>
+<li>Tactics and micromanagement: switching between squad members, “hold / follow” orders, crouching, cover, friendly fire.</li>
+<li>Survival: limited consumables, anomalies, downed squadmates who must be revived.</li>
+<li>Exploration: notes, artifacts, story items.</li>
+<li>Base and crafting <span class="status plan">planned</span>: building and furnishing a base, crafting and modifying weapons.</li>
+</ul>
+<h3>Story</h3>
+<p>Post-apocalypse. The heroes are survivors of a catastrophe and their descendants, trying to stay alive in a world changed beyond recognition: the exclusion zone in Polissia is now full of anomalies and mutants that resemble creatures from local legends.</p>
+<p>The “Vilshanka Farmstead” map and its mission are a prototype of a regular side quest outside the main story. The squad goes after an artifact the locals call the “Fern Flower”: cross the farmstead, start the old pump station’s generator, fight off the awakened swarm, take the artifact and escape through the swamp to the van.</p>
+</div>
 </section>
-
 <!-- ===== 2. TECH ===== -->
 <section id="tech">
-  <h2><span class="num">02</span><span lang="ru">Технические характеристики</span><span lang="en">Technical specs</span></h2>
-  <div class="stitch"></div>
-  <div class="tablewrap"><table>
-    <tr><th lang="ru">Параметр</th><th lang="en">Spec</th><th lang="ru">Значение</th><th lang="en">Value</th></tr>
-    <tr><td><span lang="ru">Графика</span><span lang="en">Technical form</span></td><td><span lang="ru">3D</span><span lang="en">3D</span></td></tr>
-    <tr><td><span lang="ru">Камера</span><span lang="en">View</span></td><td><span lang="ru">Сверху под углом, следует за ведущим бойцом</span><span lang="en">Angled top-down, follows the lead character</span></td></tr>
-    <tr><td><span lang="ru">Платформа / устройство</span><span lang="en">Platform / device</span></td><td>PC, Windows</td></tr>
-    <tr><td><span lang="ru">Движок</span><span lang="en">Engine</span></td><td>Unity 6000.7.1f1, URP, Input System</td></tr>
-    <tr><td><span lang="ru">Язык</span><span lang="en">Language</span></td><td>C#</td></tr>
-    <tr><td><span lang="ru">Управление</span><span lang="en">Input</span></td><td><span lang="ru">Клавиатура и мышь</span><span lang="en">Keyboard and mouse</span></td></tr>
-    <tr><td><span lang="ru">Язык игры</span><span lang="en">In-game language</span></td><td><span lang="ru">Украинский (прототип)</span><span lang="en">Ukrainian (prototype)</span></td></tr>
-  </table></div>
+<h2><span class="num">02</span><span lang="ru">Технические характеристики</span><span lang="uk">Технічні характеристики</span><span lang="en">Technical specs</span></h2>
+<div class="stitch"></div>
+<div class="tablewrap"><table>
+<tr><th lang="ru">Параметр</th><th lang="uk">Параметр</th><th lang="en">Spec</th><th lang="ru">Значение</th><th lang="uk">Значення</th><th lang="en">Value</th></tr>
+<tr><td><span lang="ru">Графика</span><span lang="uk">Графіка</span><span lang="en">Technical form</span></td><td><span lang="ru">3D</span><span lang="uk">3D</span><span lang="en">3D</span></td></tr>
+<tr><td><span lang="ru">Камера</span><span lang="uk">Камера</span><span lang="en">View</span></td><td><span lang="ru">Сверху под углом, следует за ведущим бойцом</span><span lang="uk">Згори під кутом, стежить за ведучим бійцем</span><span lang="en">Angled top-down, follows the lead character</span></td></tr>
+<tr><td><span lang="ru">Платформа / устройство</span><span lang="uk">Платформа / пристрій</span><span lang="en">Platform / device</span></td><td>PC, Windows</td></tr>
+<tr><td><span lang="ru">Движок</span><span lang="uk">Рушій</span><span lang="en">Engine</span></td><td>Unity 6000.7.1f1, URP, Input System</td></tr>
+<tr><td><span lang="ru">Язык</span><span lang="uk">Мова</span><span lang="en">Language</span></td><td>C#</td></tr>
+<tr><td><span lang="ru">Управление</span><span lang="uk">Керування</span><span lang="en">Input</span></td><td><span lang="ru">Клавиатура и мышь</span><span lang="uk">Клавіатура й миша</span><span lang="en">Keyboard and mouse</span></td></tr>
+<tr><td><span lang="ru">Язык игры</span><span lang="uk">Мова гри</span><span lang="en">In-game language</span></td><td><span lang="ru">Украинский (прототип)</span><span lang="uk">Українська (прототип)</span><span lang="en">Ukrainian (prototype)</span></td></tr>
+</table></div>
 </section>
-
 <!-- ===== 3. GAMEPLAY ===== -->
 <section id="gameplay">
-  <h2><span class="num">03</span><span lang="ru">Геймплей</span><span lang="en">Game play</span></h2>
-  <div class="stitch"></div>
-
-  <div lang="ru">
-    <div class="quote">Сотник ведёт отряд по пустой улице хутора. Детектор аномалий начинает трещать: впереди, у колодца, дрожит воздух. Игрок бросает гайку, жарница вспыхивает и на несколько секунд гаснет, отряд проходит. За воротами насосной из нор лезет рой. Игрок переключается на Гармаша, включает «Лють» и держит коридор, пока Іскра поднимает раненую Зілля.</div>
-    <h3>Ход игры</h3>
-    <ul>
-      <li><b>Запуск:</b> главное меню с подсказками управления, кнопки «До Зони» и «Вийти».</li>
-      <li><b>Опции:</b> пока нет <span class="status plan">план</span>: настройки, переназначение клавиш, выбор языка.</li>
-      <li><b>Режимы:</b> сюжетная вылазка <span class="status done">есть</span>; режим выживания и уровни сложности <span class="status plan">план</span>; кооператив <span class="status plan">план</span>.</li>
-      <li><b>Уровни:</b> «Хутір Вільшанка» — первая из множества локаций.</li>
-    </ul>
-    <h3>Маршрут квеста «Хутір Вільшанка»</h3>
-  </div>
-  <div lang="en">
-    <div class="quote">Sotnyk leads the squad down the empty farmstead street. The anomaly detector starts crackling: ahead, by the well, the air shimmers. The player throws a nut, the Zharnytsia flares and goes quiet for a few seconds, and the squad slips past. Behind the pump station gate the swarm crawls out of its burrows. The player switches to Harmash, triggers “Fury” and holds the corridor while Iskra revives the downed Zillia.</div>
-    <h3>Game play outline</h3>
-    <ul>
-      <li><b>Opening the game:</b> main menu with control hints, “To the Zone” and “Quit” buttons.</li>
-      <li><b>Options:</b> none yet <span class="status plan">planned</span>: settings, key rebinding, language selection.</li>
-      <li><b>Modes:</b> story run <span class="status done">done</span>; survival mode and difficulty levels <span class="status plan">planned</span>; co-op <span class="status plan">planned</span>.</li>
-      <li><b>Levels:</b> “Vilshanka Farmstead” is the first of many locations.</li>
-    </ul>
-    <h3>“Vilshanka Farmstead” quest route</h3>
-  </div>
-  <div class="tablewrap"><table>
-    <tr><th>#</th><th lang="ru">Задача</th><th lang="en">Objective</th><th lang="ru">Что происходит</th><th lang="en">What happens</th></tr>
-    <tr><td class="n">1</td><td><span lang="ru">Пройти хутором до ворот насосной</span><span lang="en">Cross the farmstead to the pump station gate</span></td><td><span lang="ru">Блокпост, улица, аномалии, первые норы роя, записки.</span><span lang="en">Checkpoint, street, anomalies, first swarm burrows, notes.</span></td></tr>
-    <tr><td class="n">2</td><td><span lang="ru">Открыть ворота: щиток взломает Іскра</span><span lang="en">Open the gate: Iskra hacks the panel</span></td><td><span lang="ru">Мини-игра взлома, пока отряд прикрывает.</span><span lang="en">Hacking mini-game while the squad covers.</span></td></tr>
-    <tr><td class="n">3</td><td><span lang="ru">Запустить аварийный генератор</span><span lang="en">Start the emergency generator</span></td><td><span lang="ru">Двор насосной, сирена.</span><span lang="en">Pump station yard, siren.</span></td></tr>
-    <tr><td class="n">4</td><td><span lang="ru">Продержаться, пока набирается напряжение</span><span lang="en">Hold out while power builds up</span></td><td><span lang="ru">Оборона 60 с, волны растут от 6 до 11 мутантов. Двери можно заварить.</span><span lang="en">60 s defence, waves grow from 6 to 11 mutants. Doors can be welded shut.</span></td></tr>
-    <tr><td class="n">5</td><td><span lang="ru">Забрать артефакт «Папороть-цвіт»</span><span lang="en">Take the “Fern Flower” artifact</span></td><td><span lang="ru">Хранилище запечатывается за спиной, открывается выход к болоту.</span><span lang="en">The vault seals behind the squad, the swamp exit opens.</span></td></tr>
-    <tr><td class="n">6</td><td><span lang="ru">Прорваться болотом назад к бусу</span><span lang="en">Break through the swamp back to the van</span></td><td><span lang="ru">Босс Лесовик, болотники. Весь отряд должен быть живым и рядом с бусом.</span><span lang="en">Boss Lisovyk, bolotnyks. The whole squad must be alive and near the van.</span></td></tr>
-  </table></div>
-
-  <div class="cols">
-    <div class="card">
-      <h4 lang="ru">Победа</h4><h4 lang="en">Winning</h4>
-      <p lang="ru">Все задачи квеста выполнены. В прототипе: весь отряд на ногах и не дальше 9 м от буса с артефактом.</p>
-      <p lang="en">All quest objectives are complete. In the prototype: the whole squad is standing and within 9 m of the van, carrying the artifact.</p>
-    </div>
-    <div class="card">
-      <h4 lang="ru">Поражение</h4><h4 lang="en">Losing</h4>
-      <p lang="ru">Погибли все бойцы, или провалена одна из квестовых задач. В зависимости от задачи поражение бывает полным или частичным.</p>
-      <p lang="en">All squad members are dead, or a quest objective has failed. Depending on the objective the defeat can be full or partial.</p>
-    </div>
-    <div class="card">
-      <h4 lang="ru">Конец</h4><h4 lang="en">End</h4>
-      <p lang="ru">Экран итогов: время, убитые мутанты, счёт каждого бойца; кнопки «Ще раз» и «До меню».</p>
-      <p lang="en">Results screen: time, mutants killed, each character’s kills; “Again” and “To menu” buttons.</p>
-    </div>
-  </div>
-
-  <h3 lang="ru">Почему это интересно</h3><h3 lang="en">Why is all this fun?</h3>
-  <div class="cols">
-    <div class="card"><h4 lang="ru">Затягивающий бой</h4><h4 lang="en">Compelling combat</h4><p lang="ru">Плотная стрельба топ-даун шутера: волны, активная перезарядка, гранаты, умения.</p><p lang="en">Dense top-down shooting: waves, active reload, grenades, abilities.</p></div>
-    <div class="card"><h4 lang="ru">Тактика и микроменеджмент</h4><h4 lang="en">Tactics and micromanagement</h4><p lang="ru">Четыре бойца с разными ролями, переключение, приказы, присед и огонь по своим заставляют думать о позиции.</p><p lang="en">Four characters with distinct roles, switching, orders, crouching and friendly fire make positioning matter.</p></div>
-    <div class="card"><h4 lang="ru">Выживание и своя база</h4><h4 lang="en">Survival and a base of your own</h4><p lang="ru">Добыча, крафт, постройка и улучшение базы между вылазками.</p><p lang="en">Scavenging, crafting, building and upgrading a base between runs.</p></div>
-  </div>
+<h2><span class="num">03</span><span lang="ru">Геймплей</span><span lang="uk">Геймплей</span><span lang="en">Game play</span></h2>
+<div class="stitch"></div>
+<div lang="ru">
+<div class="quote">Сотник ведёт отряд по пустой улице хутора. Детектор аномалий начинает трещать: впереди, у колодца, дрожит воздух. Игрок бросает гайку, жарница вспыхивает и на несколько секунд гаснет, отряд проходит. За воротами насосной из нор лезет рой. Игрок переключается на Гармаша, включает «Лють» и держит коридор, пока Іскра поднимает раненую Зілля.</div>
+<h3>Ход игры</h3>
+<ul>
+<li><b>Запуск:</b> главное меню с подсказками управления, кнопки «До Зони» и «Вийти».</li>
+<li><b>Опции:</b> пока нет <span class="status plan">план</span>: настройки, переназначение клавиш, выбор языка.</li>
+<li><b>Режимы:</b> сюжетная вылазка <span class="status done">есть</span>; режим выживания и уровни сложности <span class="status plan">план</span>; кооператив <span class="status plan">план</span>.</li>
+<li><b>Уровни:</b> «Хутір Вільшанка» — первая из множества локаций.</li>
+</ul>
+<h3>Маршрут квеста «Хутір Вільшанка»</h3>
+</div><div lang="uk">
+<div class="quote">Сотник веде загін порожньою вулицею хутора. Детектор аномалій починає тріщати: попереду, біля криниці, тремтить повітря. Гравець кидає гайку, жарниця спалахує й на кілька секунд згасає, загін проходить. За воротами насосної з нір лізе рій. Гравець перемикається на Гармаша, вмикає «Лють» і тримає коридор, поки Іскра піднімає поранену Зілля.</div>
+<h3>Перебіг гри</h3>
+<ul>
+<li><b>Запуск:</b> головне меню з підказками керування, кнопки «До Зони» та «Вийти».</li>
+<li><b>Опції:</b> поки немає <span class="status plan">план</span>: налаштування, перепризначення клавіш, вибір мови.</li>
+<li><b>Режими:</b> сюжетна вилазка <span class="status done">є</span>; режим виживання й рівні складності <span class="status plan">план</span>; кооператив <span class="status plan">план</span>.</li>
+<li><b>Рівні:</b> «Хутір Вільшанка» — перша з багатьох локацій.</li>
+</ul>
+<h3>Маршрут квесту «Хутір Вільшанка»</h3>
+</div>
+<div lang="en">
+<div class="quote">Sotnyk leads the squad down the empty farmstead street. The anomaly detector starts crackling: ahead, by the well, the air shimmers. The player throws a nut, the Zharnytsia flares and goes quiet for a few seconds, and the squad slips past. Behind the pump station gate the swarm crawls out of its burrows. The player switches to Harmash, triggers “Fury” and holds the corridor while Iskra revives the downed Zillia.</div>
+<h3>Game play outline</h3>
+<ul>
+<li><b>Opening the game:</b> main menu with control hints, “To the Zone” and “Quit” buttons.</li>
+<li><b>Options:</b> none yet <span class="status plan">planned</span>: settings, key rebinding, language selection.</li>
+<li><b>Modes:</b> story run <span class="status done">done</span>; survival mode and difficulty levels <span class="status plan">planned</span>; co-op <span class="status plan">planned</span>.</li>
+<li><b>Levels:</b> “Vilshanka Farmstead” is the first of many locations.</li>
+</ul>
+<h3>“Vilshanka Farmstead” quest route</h3>
+</div>
+<div class="tablewrap"><table>
+<tr><th>#</th><th lang="ru">Задача</th><th lang="uk">Завдання</th><th lang="en">Objective</th><th lang="ru">Что происходит</th><th lang="uk">Що відбувається</th><th lang="en">What happens</th></tr>
+<tr><td class="n">1</td><td><span lang="ru">Пройти хутором до ворот насосной</span><span lang="uk">Пройти хутором до воріт насосної</span><span lang="en">Cross the farmstead to the pump station gate</span></td><td><span lang="ru">Блокпост, улица, аномалии, первые норы роя, записки.</span><span lang="uk">Блокпост, вулиця, аномалії, перші нори рою, записки.</span><span lang="en">Checkpoint, street, anomalies, first swarm burrows, notes.</span></td></tr>
+<tr><td class="n">2</td><td><span lang="ru">Открыть ворота: щиток взломает Іскра</span><span lang="uk">Відкрити ворота: щиток зламає Іскра</span><span lang="en">Open the gate: Iskra hacks the panel</span></td><td><span lang="ru">Мини-игра взлома, пока отряд прикрывает.</span><span lang="uk">Мінігра зламу, поки загін прикриває.</span><span lang="en">Hacking mini-game while the squad covers.</span></td></tr>
+<tr><td class="n">3</td><td><span lang="ru">Запустить аварийный генератор</span><span lang="uk">Запустити аварійний генератор</span><span lang="en">Start the emergency generator</span></td><td><span lang="ru">Двор насосной, сирена.</span><span lang="uk">Двір насосної, сирена.</span><span lang="en">Pump station yard, siren.</span></td></tr>
+<tr><td class="n">4</td><td><span lang="ru">Продержаться, пока набирается напряжение</span><span lang="uk">Втриматися, поки набирається напруга</span><span lang="en">Hold out while power builds up</span></td><td><span lang="ru">Оборона 60 с, волны растут от 6 до 11 мутантов. Двери можно заварить.</span><span lang="uk">Оборона 60 с, хвилі зростають від 6 до 11 мутантів. Двері можна заварити.</span><span lang="en">60 s defence, waves grow from 6 to 11 mutants. Doors can be welded shut.</span></td></tr>
+<tr><td class="n">5</td><td><span lang="ru">Забрать артефакт «Папороть-цвіт»</span><span lang="uk">Забрати артефакт «Папороть-цвіт»</span><span lang="en">Take the “Fern Flower” artifact</span></td><td><span lang="ru">Хранилище запечатывается за спиной, открывается выход к болоту.</span><span lang="uk">Сховище запечатується за спиною, відкривається вихід до болота.</span><span lang="en">The vault seals behind the squad, the swamp exit opens.</span></td></tr>
+<tr><td class="n">6</td><td><span lang="ru">Прорваться болотом назад к бусу</span><span lang="uk">Прорватися болотом назад до буса</span><span lang="en">Break through the swamp back to the van</span></td><td><span lang="ru">Босс Лесовик, болотники. Весь отряд должен быть живым и рядом с бусом.</span><span lang="uk">Бос Лісовик, болотники. Увесь загін має бути живим і поруч із бусом.</span><span lang="en">Boss Lisovyk, bolotnyks. The whole squad must be alive and near the van.</span></td></tr>
+</table></div>
+<div class="cols">
+<div class="card">
+<h4 lang="ru">Победа</h4><h4 lang="uk">Перемога</h4><h4 lang="en">Winning</h4>
+<p lang="ru">Все задачи квеста выполнены. В прототипе: весь отряд на ногах и не дальше 9 м от буса с артефактом.</p><p lang="uk">Усі завдання квесту виконано. У прототипі: увесь загін на ногах і не далі 9 м від буса з артефактом.</p>
+<p lang="en">All quest objectives are complete. In the prototype: the whole squad is standing and within 9 m of the van, carrying the artifact.</p>
+</div>
+<div class="card">
+<h4 lang="ru">Поражение</h4><h4 lang="uk">Поразка</h4><h4 lang="en">Losing</h4>
+<p lang="ru">Погибли все бойцы, или провалена одна из квестовых задач. В зависимости от задачи поражение бывает полным или частичным.</p><p lang="uk">Загинули всі бійці, або провалено одне з квестових завдань. Залежно від завдання поразка буває повною або частковою.</p>
+<p lang="en">All squad members are dead, or a quest objective has failed. Depending on the objective the defeat can be full or partial.</p>
+</div>
+<div class="card">
+<h4 lang="ru">Конец</h4><h4 lang="uk">Кінець</h4><h4 lang="en">End</h4>
+<p lang="ru">Экран итогов: время, убитые мутанты, счёт каждого бойца; кнопки «Ще раз» и «До меню».</p><p lang="uk">Екран підсумків: час, убиті мутанти, рахунок кожного бійця; кнопки «Ще раз» і «До меню».</p>
+<p lang="en">Results screen: time, mutants killed, each character’s kills; “Again” and “To menu” buttons.</p>
+</div>
+</div>
+<h3 lang="ru">Почему это интересно</h3><h3 lang="uk">Чому це цікаво</h3><h3 lang="en">Why is all this fun?</h3>
+<div class="cols">
+<div class="card"><h4 lang="ru">Затягивающий бой</h4><h4 lang="uk">Затягувальний бій</h4><h4 lang="en">Compelling combat</h4><p lang="ru">Плотная стрельба топ-даун шутера: волны, активная перезарядка, гранаты, умения.</p><p lang="uk">Щільна стрілянина топ-даун шутера: хвилі, активне перезаряджання, гранати, вміння.</p><p lang="en">Dense top-down shooting: waves, active reload, grenades, abilities.</p></div>
+<div class="card"><h4 lang="ru">Тактика и микроменеджмент</h4><h4 lang="uk">Тактика й мікроменеджмент</h4><h4 lang="en">Tactics and micromanagement</h4><p lang="ru">Четыре бойца с разными ролями, переключение, приказы, присед и огонь по своим заставляют думать о позиции.</p><p lang="uk">Четверо бійців із різними ролями, перемикання, накази, присідання й вогонь по своїх змушують думати про позицію.</p><p lang="en">Four characters with distinct roles, switching, orders, crouching and friendly fire make positioning matter.</p></div>
+<div class="card"><h4 lang="ru">Выживание и своя база</h4><h4 lang="uk">Виживання й своя база</h4><h4 lang="en">Survival and a base of your own</h4><p lang="ru">Добыча, крафт, постройка и улучшение базы между вылазками.</p><p lang="uk">Здобич, крафт, будівництво та покращення бази між вилазками.</p><p lang="en">Scavenging, crafting, building and upgrading a base between runs.</p></div>
+</div>
 </section>
-
 <!-- ===== 4. KEY FEATURES ===== -->
 <section id="features">
-  <h2><span class="num">04</span><span lang="ru">Ключевые особенности</span><span lang="en">Key features</span></h2>
-  <div class="stitch"></div>
-  <div class="cols">
-    <div class="card"><h4 lang="ru">Собственный стиль</h4><h4 lang="en">Distinct style</h4><p lang="ru">Постапокалиптическое Полесье через украинский фольклор: гризь, вовкулака, болотник, лесовик, папороть-цвіт.</p><p lang="en">Post-apocalyptic Polissia seen through Ukrainian folklore: the hryz, vovkulaka, bolotnyk, lisovyk and the fern flower.</p></div>
-    <div class="card"><h4 lang="ru">Атмосфера</h4><h4 lang="en">Atmosphere</h4><p lang="ru">Пустые хутора, треск детектора, переговоры по рации, записки прежних жителей.</p><p lang="en">Empty farmsteads, a crackling detector, radio chatter, notes left by former residents.</p></div>
-    <div class="card"><h4 lang="ru">Нестандартный мир</h4><h4 lang="en">Unusual world</h4><p lang="ru">Аномалии, которые разряжают брошенной гайкой; мутанты со своими повадками; босс, которого бьют только в спину.</p><p lang="en">Anomalies discharged with a thrown nut; mutants with their own habits; a boss that can only be hurt from behind.</p></div>
-    <div class="card"><h4 lang="ru">Отряд, а не одиночка</h4><h4 lang="en">A squad, not a lone hero</h4><p lang="ru">Четыре роли, переключение на лету, напарники с ИИ, которые сами приседают под огнём ведущего.</p><p lang="en">Four roles, on-the-fly switching, AI teammates who crouch on their own when the lead fires their way.</p></div>
-  </div>
+<h2><span class="num">04</span><span lang="ru">Ключевые особенности</span><span lang="uk">Ключові особливості</span><span lang="en">Key features</span></h2>
+<div class="stitch"></div>
+<div class="cols">
+<div class="card"><h4 lang="ru">Собственный стиль</h4><h4 lang="uk">Власний стиль</h4><h4 lang="en">Distinct style</h4><p lang="ru">Постапокалиптическое Полесье через украинский фольклор: гризь, вовкулака, болотник, лесовик, папороть-цвіт.</p><p lang="uk">Постапокаліптичне Полісся крізь український фольклор: гризь, вовкулака, болотник, лісовик, папороть-цвіт.</p><p lang="en">Post-apocalyptic Polissia seen through Ukrainian folklore: the hryz, vovkulaka, bolotnyk, lisovyk and the fern flower.</p></div>
+<div class="card"><h4 lang="ru">Атмосфера</h4><h4 lang="uk">Атмосфера</h4><h4 lang="en">Atmosphere</h4><p lang="ru">Пустые хутора, треск детектора, переговоры по рации, записки прежних жителей.</p><p lang="uk">Порожні хутори, тріск детектора, перемовини по рації, записки колишніх мешканців.</p><p lang="en">Empty farmsteads, a crackling detector, radio chatter, notes left by former residents.</p></div>
+<div class="card"><h4 lang="ru">Нестандартный мир</h4><h4 lang="uk">Незвичний світ</h4><h4 lang="en">Unusual world</h4><p lang="ru">Аномалии, которые разряжают брошенной гайкой; мутанты со своими повадками; босс, которого бьют только в спину.</p><p lang="uk">Аномалії, які розряджають кинутою гайкою; мутанти з власними звичками; бос, якого б'ють лише в спину.</p><p lang="en">Anomalies discharged with a thrown nut; mutants with their own habits; a boss that can only be hurt from behind.</p></div>
+<div class="card"><h4 lang="ru">Отряд, а не одиночка</h4><h4 lang="uk">Загін, а не одинак</h4><h4 lang="en">A squad, not a lone hero</h4><p lang="ru">Четыре роли, переключение на лету, напарники с ИИ, которые сами приседают под огнём ведущего.</p><p lang="uk">Чотири ролі, перемикання на льоту, напарники зі ШІ, які самі присідають під вогнем ведучого.</p><p lang="en">Four roles, on-the-fly switching, AI teammates who crouch on their own when the lead fires their way.</p></div>
+</div>
 </section>
-
 <!-- ===== 5. DESIGN DOCUMENT ===== -->
 <section id="design">
-  <h2><span class="num">05</span><span lang="ru">Дизайн-документ</span><span lang="en">Design document</span></h2>
-  <div class="stitch"></div>
-  <p lang="ru">Раздел описывает механику: как ведут себя игровые объекты, как ими управляют и какие у них свойства.</p>
-  <p lang="en">This section covers the mechanics: how game objects behave, how they are controlled and what their properties are.</p>
-
-  <h3 lang="ru">Ориентиры</h3><h3 lang="en">Design guidelines</h3>
-  <div lang="ru">
-    <ul>
-      <li><b>Референсы:</b> Surroundead, Alien Swarm, S.T.A.L.K.E.R., Project Zomboid.</li>
-      <li><b>Тон:</b> между хоррором и боевиком. Возраст 16+.</li>
-      <li><b>Ограничения:</b> не заданы (команда, сроки, бюджет, монетизация).</li>
-      <li><b>Цель:</b> короткие насыщенные вылазки до 30 минут, связанные общей прогрессией базы и персонажей.</li>
-    </ul>
-  </div>
-  <div lang="en">
-    <ul>
-      <li><b>References:</b> Surroundead, Alien Swarm, S.T.A.L.K.E.R., Project Zomboid.</li>
-      <li><b>Tone:</b> between horror and action. Age 16+.</li>
-      <li><b>Restrictions:</b> none set (team, deadlines, budget, monetization).</li>
-      <li><b>Goal:</b> short, dense runs of up to 30 minutes tied together by base and character progression.</li>
-    </ul>
-  </div>
-
-  <h3 lang="ru">Определения</h3><h3 lang="en">Game design definitions</h3>
-  <div lang="ru">
-    <ul>
-      <li><b>Победа:</b> выполнены все задачи квеста.</li>
-      <li><b>Поражение:</b> погиб весь отряд или провалена задача (полное или частичное).</li>
-      <li><b>Переходы:</b> задачи идут по порядку; следующая открывается, когда выполнена предыдущая. Между локациями — база <span class="status plan">план</span>.</li>
-      <li><b>Фокус:</b> бой отрядом и выживание.</li>
-    </ul>
-  </div>
-  <div lang="en">
-    <ul>
-      <li><b>Winning:</b> all quest objectives complete.</li>
-      <li><b>Losing:</b> the whole squad is dead or an objective has failed (full or partial).</li>
-      <li><b>Level transitions:</b> objectives run in order; the next opens when the previous is done. The base sits between locations <span class="status plan">planned</span>.</li>
-      <li><b>Focus:</b> squad combat and survival.</li>
-    </ul>
-  </div>
-
-  <h3 lang="ru">Блок-схема</h3><h3 lang="en">Game flowchart</h3>
-  <div class="flow">
-    <pre class="mermaid" lang="ru">
+<h2><span class="num">05</span><span lang="ru">Дизайн-документ</span><span lang="uk">Дизайн-документ</span><span lang="en">Design document</span></h2>
+<div class="stitch"></div>
+<p lang="ru">Раздел описывает механику: как ведут себя игровые объекты, как ими управляют и какие у них свойства.</p><p lang="uk">Розділ описує механіку: як поводяться ігрові об'єкти, як ними керують і які в них властивості.</p>
+<p lang="en">This section covers the mechanics: how game objects behave, how they are controlled and what their properties are.</p>
+<h3 lang="ru">Ориентиры</h3><h3 lang="uk">Орієнтири</h3><h3 lang="en">Design guidelines</h3>
+<div lang="ru">
+<ul>
+<li><b>Референсы:</b> Surroundead, Alien Swarm, S.T.A.L.K.E.R., Project Zomboid.</li>
+<li><b>Тон:</b> между хоррором и боевиком. Возраст 16+.</li>
+<li><b>Ограничения:</b> не заданы (команда, сроки, бюджет, монетизация).</li>
+<li><b>Цель:</b> короткие насыщенные вылазки до 30 минут, связанные общей прогрессией базы и персонажей.</li>
+</ul>
+</div><div lang="uk">
+<ul>
+<li><b>Референси:</b> Surroundead, Alien Swarm, S.T.A.L.K.E.R., Project Zomboid.</li>
+<li><b>Тон:</b> між горором і бойовиком. Вік 16+.</li>
+<li><b>Обмеження:</b> не задано (команда, терміни, бюджет, монетизація).</li>
+<li><b>Мета:</b> короткі насичені вилазки до 30 хвилин, пов'язані спільною прогресією бази й персонажів.</li>
+</ul>
+</div>
+<div lang="en">
+<ul>
+<li><b>References:</b> Surroundead, Alien Swarm, S.T.A.L.K.E.R., Project Zomboid.</li>
+<li><b>Tone:</b> between horror and action. Age 16+.</li>
+<li><b>Restrictions:</b> none set (team, deadlines, budget, monetization).</li>
+<li><b>Goal:</b> short, dense runs of up to 30 minutes tied together by base and character progression.</li>
+</ul>
+</div>
+<h3 lang="ru">Определения</h3><h3 lang="uk">Визначення</h3><h3 lang="en">Game design definitions</h3>
+<div lang="ru">
+<ul>
+<li><b>Победа:</b> выполнены все задачи квеста.</li>
+<li><b>Поражение:</b> погиб весь отряд или провалена задача (полное или частичное).</li>
+<li><b>Переходы:</b> задачи идут по порядку; следующая открывается, когда выполнена предыдущая. Между локациями — база <span class="status plan">план</span>.</li>
+<li><b>Фокус:</b> бой отрядом и выживание.</li>
+</ul>
+</div><div lang="uk">
+<ul>
+<li><b>Перемога:</b> виконано всі завдання квесту.</li>
+<li><b>Поразка:</b> загинув увесь загін або провалено завдання (повна чи часткова).</li>
+<li><b>Переходи:</b> завдання йдуть по черзі; наступне відкривається, коли виконано попереднє. Між локаціями — база <span class="status plan">план</span>.</li>
+<li><b>Фокус:</b> бій загоном і виживання.</li>
+</ul>
+</div>
+<div lang="en">
+<ul>
+<li><b>Winning:</b> all quest objectives complete.</li>
+<li><b>Losing:</b> the whole squad is dead or an objective has failed (full or partial).</li>
+<li><b>Level transitions:</b> objectives run in order; the next opens when the previous is done. The base sits between locations <span class="status plan">planned</span>.</li>
+<li><b>Focus:</b> squad combat and survival.</li>
+</ul>
+</div>
+<h3 lang="ru">Блок-схема</h3><h3 lang="uk">Блок-схема</h3><h3 lang="en">Game flowchart</h3>
+<div class="flow">
+<pre class="mermaid" lang="ru">
 flowchart TB
-  M["1. Меню"] -->|До Зони| P["3. Вылазка"]
-  M -->|Вийти| Q(["Выход"])
-  P --> S1["Хутор"] --> S2["Взлом ворот"] --> S3["Генератор"] --> S4["Оборона 60 с"] --> S5["Артефакт"] --> S6["Болото и Лесовик"] --> V{"4. Весь отряд у буса?"}
-  V -->|да| W["5a. Победа"]
-  V -->|нет| S6
-  P -->|все бойцы погибли / задача провалена| L["5b. Поражение"]
-  P -->|Esc| Z["2. Пауза"]
-  Z -->|Далі| P
-  Z -->|Спочатку| P
-  Z -->|До меню| M
-  W --> E["Итоги"]
-  L --> E
-  E -->|Ще раз| P
-  E -->|До меню| M
-    </pre>
-    <pre class="mermaid" lang="en">
+  M["1. Меню"] --&gt;|До Зони| P["3. Вылазка"]
+  M --&gt;|Вийти| Q(["Выход"])
+  P --&gt; S1["Хутор"] --&gt; S2["Взлом ворот"] --&gt; S3["Генератор"] --&gt; S4["Оборона 60 с"] --&gt; S5["Артефакт"] --&gt; S6["Болото и Лесовик"] --&gt; V{"4. Весь отряд у буса?"}
+  V --&gt;|да| W["5a. Победа"]
+  V --&gt;|нет| S6
+  P --&gt;|все бойцы погибли / задача провалена| L["5b. Поражение"]
+  P --&gt;|Esc| Z["2. Пауза"]
+  Z --&gt;|Далі| P
+  Z --&gt;|Спочатку| P
+  Z --&gt;|До меню| M
+  W --&gt; E["Итоги"]
+  L --&gt; E
+  E --&gt;|Ще раз| P
+  E --&gt;|До меню| M
+    </pre><pre class="mermaid" lang="uk">
 flowchart TB
-  M["1. Menu"] -->|To the Zone| P["3. Run"]
-  M -->|Quit| Q(["Exit"])
-  P --> S1["Farmstead"] --> S2["Hack the gate"] --> S3["Generator"] --> S4["Hold 60 s"] --> S5["Artifact"] --> S6["Swamp and Lisovyk"] --> V{"4. Whole squad at the van?"}
-  V -->|yes| W["5a. Win"]
-  V -->|no| S6
-  P -->|squad dead / objective failed| L["5b. Lose"]
-  P -->|Esc| Z["2. Pause"]
-  Z -->|Continue| P
-  Z -->|Restart| P
-  Z -->|To menu| M
-  W --> E["Results"]
-  L --> E
-  E -->|Again| P
-  E -->|To menu| M
+  M["1. Меню"] --&gt;|До Зони| P["3. Вилазка"]
+  M --&gt;|Вийти| Q(["Вихід"])
+  P --&gt; S1["Хутір"] --&gt; S2["Злам воріт"] --&gt; S3["Генератор"] --&gt; S4["Оборона 60 с"] --&gt; S5["Артефакт"] --&gt; S6["Болото й Лісовик"] --&gt; V{"4. Увесь загін біля буса?"}
+  V --&gt;|так| W["5a. Перемога"]
+  V --&gt;|ні| S6
+  P --&gt;|усі бійці загинули / завдання провалено| L["5b. Поразка"]
+  P --&gt;|Esc| Z["2. Пауза"]
+  Z --&gt;|Далі| P
+  Z --&gt;|Спочатку| P
+  Z --&gt;|До меню| M
+  W --&gt; E["Підсумки"]
+  L --&gt; E
+  E --&gt;|Ще раз| P
+  E --&gt;|До меню| M
     </pre>
-  </div>
-
-  <h3 lang="ru">Мутанты</h3><h3 lang="en">Mutants</h3>
-  <div class="tablewrap"><table>
-    <tr><th lang="ru">Мутант</th><th lang="en">Mutant</th><th lang="ru">Здоровье</th><th lang="en">Health</th><th lang="ru">Скорость</th><th lang="en">Speed</th><th lang="ru">Урон</th><th lang="en">Damage</th><th lang="ru">Повадки</th><th lang="en">Behaviour</th></tr>
-    <tr><td><span lang="ru">Гризь</span><span lang="en">Hryz</span></td><td class="n">26</td><td class="n">6.1</td><td class="n">5</td><td><span lang="ru">Мелкий и быстрый, берёт числом.</span><span lang="en">Small and fast, attacks in numbers.</span></td></tr>
-    <tr><td><span lang="ru">Вовкулака</span><span lang="en">Vovkulaka</span></td><td class="n">125</td><td class="n">5.4</td><td class="n">14</td><td><span lang="ru">Прыгает на цель с 3–7 м.</span><span lang="en">Leaps at targets from 3–7 m.</span></td></tr>
-    <tr><td><span lang="ru">Болотник</span><span lang="en">Bolotnyk</span></td><td class="n">95</td><td class="n">2.7</td><td class="n">10</td><td><span lang="ru">Медленный, плюётся издалека (до ~9 м).</span><span lang="en">Slow, spits from range (up to ~9 m).</span></td></tr>
-    <tr><td><span lang="ru">Лесовик (босс)</span><span lang="en">Lisovyk (boss)</span></td><td class="n">1700</td><td class="n">3</td><td class="n">28</td><td><span lang="ru">Спереди закрыт корой: бить нужно в спину.</span><span lang="en">Bark armour in front: must be hit from behind.</span></td></tr>
-  </table></div>
-
-  <h3 lang="ru">Аномалии</h3><h3 lang="en">Anomalies</h3>
-  <p lang="ru">Аномалия бьёт всех, кто в неё вошёл. Брошенная гайка разряжает её на 6 секунд и делает видимой на радаре. Виды: жарница (огонь), громовица (электричество), вир (вихрь), радиация (гайкой не разряжается). Детектор аномалий на экране показывает, насколько близко опасность.</p>
-  <p lang="en">An anomaly hurts anyone who enters it. A thrown nut discharges it for 6 seconds and reveals it on the radar. Types: Zharnytsia (fire), Hromovytsia (electric), Vyr (vortex), radiation (cannot be discharged). The on-screen anomaly detector shows how close the danger is.</p>
-
-  <h3 lang="ru">Прочие механики</h3><h3 lang="en">Other mechanics</h3>
-  <div lang="ru"><ul>
-    <li><b>Огонь по своим:</b> пули ранят союзников; над присевшими пролетают.</li>
-    <li><b>Присед:</b> −60% скорости, меньше разброс (автомат −40%, ПП −30%, пулемёт −60%, дробовик без изменений). Напарники приседают сами, когда ведущий стреляет в их сторону или когда стреляют стоя на месте дольше 2 с.</li>
-    <li><b>Активная перезарядка:</b> второе нажатие R в жёлтой зоне перезаряжает мгновенно; при промахе перезарядка идёт обычным темпом.</li>
-    <li><b>Ранение:</b> упавшего бойца поднимают удержанием E.</li>
-    <li><b>Двери:</b> их можно заварить; мутанты ломают их.</li>
-    <li><b>Норы:</b> рой лезет из нор, когда отряд подходит близко, и волнами во время обороны.</li>
-  </ul></div>
-  <div lang="en"><ul>
-    <li><b>Friendly fire:</b> bullets hurt allies; they pass over crouching ones.</li>
-    <li><b>Crouch:</b> −60% speed, tighter spread (rifle −40%, SMG −30%, MG −60%, shotgun unchanged). Teammates crouch on their own when the lead fires their way or after shooting while standing still for more than 2 s.</li>
-    <li><b>Active reload:</b> pressing R again in the yellow zone reloads instantly; a miss leaves the normal reload.</li>
-    <li><b>Downed state:</b> a downed character is revived by holding E.</li>
-    <li><b>Doors:</b> can be welded shut; mutants break them down.</li>
-    <li><b>Burrows:</b> the swarm crawls out when the squad comes close, and in waves during the defence.</li>
-  </ul></div>
+<pre class="mermaid" lang="en">
+flowchart TB
+  M["1. Menu"] --&gt;|To the Zone| P["3. Run"]
+  M --&gt;|Quit| Q(["Exit"])
+  P --&gt; S1["Farmstead"] --&gt; S2["Hack the gate"] --&gt; S3["Generator"] --&gt; S4["Hold 60 s"] --&gt; S5["Artifact"] --&gt; S6["Swamp and Lisovyk"] --&gt; V{"4. Whole squad at the van?"}
+  V --&gt;|yes| W["5a. Win"]
+  V --&gt;|no| S6
+  P --&gt;|squad dead / objective failed| L["5b. Lose"]
+  P --&gt;|Esc| Z["2. Pause"]
+  Z --&gt;|Continue| P
+  Z --&gt;|Restart| P
+  Z --&gt;|To menu| M
+  W --&gt; E["Results"]
+  L --&gt; E
+  E --&gt;|Again| P
+  E --&gt;|To menu| M
+    </pre>
+</div>
+<h3 lang="ru">Мутанты</h3><h3 lang="uk">Мутанти</h3><h3 lang="en">Mutants</h3>
+<div class="tablewrap"><table>
+<tr><th lang="ru">Мутант</th><th lang="uk">Мутант</th><th lang="en">Mutant</th><th lang="ru">Здоровье</th><th lang="uk">Здоров'я</th><th lang="en">Health</th><th lang="ru">Скорость</th><th lang="uk">Швидкість</th><th lang="en">Speed</th><th lang="ru">Урон</th><th lang="uk">Шкода</th><th lang="en">Damage</th><th lang="ru">Повадки</th><th lang="uk">Звички</th><th lang="en">Behaviour</th></tr>
+<tr><td><span lang="ru">Гризь</span><span lang="uk">Гризь</span><span lang="en">Hryz</span></td><td class="n">26</td><td class="n">6.1</td><td class="n">5</td><td><span lang="ru">Мелкий и быстрый, берёт числом.</span><span lang="uk">Дрібний і швидкий, бере кількістю.</span><span lang="en">Small and fast, attacks in numbers.</span></td></tr>
+<tr><td><span lang="ru">Вовкулака</span><span lang="uk">Вовкулака</span><span lang="en">Vovkulaka</span></td><td class="n">125</td><td class="n">5.4</td><td class="n">14</td><td><span lang="ru">Прыгает на цель с 3–7 м.</span><span lang="uk">Стрибає на ціль з 3–7 м.</span><span lang="en">Leaps at targets from 3–7 m.</span></td></tr>
+<tr><td><span lang="ru">Болотник</span><span lang="uk">Болотник</span><span lang="en">Bolotnyk</span></td><td class="n">95</td><td class="n">2.7</td><td class="n">10</td><td><span lang="ru">Медленный, плюётся издалека (до ~9 м).</span><span lang="uk">Повільний, плюється здалеку (до ~9 м).</span><span lang="en">Slow, spits from range (up to ~9 m).</span></td></tr>
+<tr><td><span lang="ru">Лесовик (босс)</span><span lang="uk">Лісовик (бос)</span><span lang="en">Lisovyk (boss)</span></td><td class="n">1700</td><td class="n">3</td><td class="n">28</td><td><span lang="ru">Спереди закрыт корой: бить нужно в спину.</span><span lang="uk">Спереду вкритий корою: бити треба в спину.</span><span lang="en">Bark armour in front: must be hit from behind.</span></td></tr>
+</table></div>
+<h3 lang="ru">Аномалии</h3><h3 lang="uk">Аномалії</h3><h3 lang="en">Anomalies</h3>
+<p lang="ru">Аномалия бьёт всех, кто в неё вошёл. Брошенная гайка разряжает её на 6 секунд и делает видимой на радаре. Виды: жарница (огонь), громовица (электричество), вир (вихрь), радиация (гайкой не разряжается). Детектор аномалий на экране показывает, насколько близко опасность.</p><p lang="uk">Аномалія б'є всіх, хто в неї ввійшов. Кинута гайка розряджає її на 6 секунд і робить видимою на радарі. Види: жарниця (вогонь), громовиця (електрика), вир (вихор), радіація (гайкою не розряджається). Детектор аномалій на екрані показує, наскільки близько небезпека.</p>
+<p lang="en">An anomaly hurts anyone who enters it. A thrown nut discharges it for 6 seconds and reveals it on the radar. Types: Zharnytsia (fire), Hromovytsia (electric), Vyr (vortex), radiation (cannot be discharged). The on-screen anomaly detector shows how close the danger is.</p>
+<h3 lang="ru">Прочие механики</h3><h3 lang="uk">Інші механіки</h3><h3 lang="en">Other mechanics</h3>
+<div lang="ru"><ul>
+<li><b>Огонь по своим:</b> пули ранят союзников; над присевшими пролетают.</li>
+<li><b>Присед:</b> −60% скорости, меньше разброс (автомат −40%, ПП −30%, пулемёт −60%, дробовик без изменений). Напарники приседают сами, когда ведущий стреляет в их сторону или когда стреляют стоя на месте дольше 2 с.</li>
+<li><b>Активная перезарядка:</b> второе нажатие R в жёлтой зоне перезаряжает мгновенно; при промахе перезарядка идёт обычным темпом.</li>
+<li><b>Ранение:</b> упавшего бойца поднимают удержанием E.</li>
+<li><b>Двери:</b> их можно заварить; мутанты ломают их.</li>
+<li><b>Норы:</b> рой лезет из нор, когда отряд подходит близко, и волнами во время обороны.</li>
+</ul></div><div lang="uk"><ul>
+<li><b>Вогонь по своїх:</b> кулі ранять союзників; над тими, хто присів, пролітають.</li>
+<li><b>Присідання:</b> −60% швидкості, менший розкид (автомат −40%, ПП −30%, кулемет −60%, дробовик без змін). Напарники присідають самі, коли ведучий стріляє в їхній бік або коли стріляють, стоячи на місці довше за 2 с.</li>
+<li><b>Активне перезаряджання:</b> друге натискання R у жовтій зоні перезаряджає миттєво; у разі промаху перезаряджання йде звичайним темпом.</li>
+<li><b>Поранення:</b> бійця, що впав, піднімають утриманням E.</li>
+<li><b>Двері:</b> їх можна заварити; мутанти їх ламають.</li>
+<li><b>Нори:</b> рій лізе з нір, коли загін підходить близько, і хвилями під час оборони.</li>
+</ul></div>
+<div lang="en"><ul>
+<li><b>Friendly fire:</b> bullets hurt allies; they pass over crouching ones.</li>
+<li><b>Crouch:</b> −60% speed, tighter spread (rifle −40%, SMG −30%, MG −60%, shotgun unchanged). Teammates crouch on their own when the lead fires their way or after shooting while standing still for more than 2 s.</li>
+<li><b>Active reload:</b> pressing R again in the yellow zone reloads instantly; a miss leaves the normal reload.</li>
+<li><b>Downed state:</b> a downed character is revived by holding E.</li>
+<li><b>Doors:</b> can be welded shut; mutants break them down.</li>
+<li><b>Burrows:</b> the swarm crawls out when the squad comes close, and in waves during the defence.</li>
+</ul></div>
 </section>
-
 <!-- ===== 6. PLAYER ===== -->
 <section id="player">
-  <h2><span class="num">06</span><span lang="ru">Игрок</span><span lang="en">Player definition</span></h2>
-  <div class="stitch"></div>
-  <p lang="ru">Игрок управляет одним бойцом отряда — ведущим — и в любой момент переключается на другого (1–4). Остальными управляет ИИ: они следуют за ведущим или держат позицию по приказу.</p>
-  <p lang="en">The player controls one squad member, the lead, and can switch to another at any time (1–4). The rest are AI-controlled: they follow the lead or hold position on command.</p>
-
-  <div class="tablewrap"><table>
-    <tr><th lang="ru">Боец</th><th lang="en">Character</th><th lang="ru">Роль</th><th lang="en">Role</th><th lang="ru">Здоровье</th><th lang="en">Health</th><th lang="ru">Скорость</th><th lang="en">Speed</th><th lang="ru">Оружие</th><th lang="en">Weapon</th><th lang="ru">Умение (Q), перезарядка</th><th lang="en">Ability (Q), cooldown</th></tr>
-    <tr><td><span lang="ru">Сотник</span><span lang="en">Sotnyk</span></td><td><span lang="ru">командир</span><span lang="en">commander</span></td><td class="n">110</td><td class="n">5</td><td><span lang="ru">Автомат</span><span lang="en">Assault rifle</span></td><td><span lang="ru">«Вогонь!»: +50% урона отряду на 8 с · 30 с</span><span lang="en">“Fire!”: +50% squad damage for 8 s · 30 s</span></td></tr>
-    <tr><td><span lang="ru">Гармаш</span><span lang="en">Harmash</span></td><td><span lang="ru">пулемётчик</span><span lang="en">machine gunner</span></td><td class="n">145</td><td class="n">4.4</td><td><span lang="ru">Пулемёт</span><span lang="en">Machine gun</span></td><td><span lang="ru">«Лють»: 6 с без перезарядки · 34 с</span><span lang="en">“Fury”: 6 s without reloading · 34 s</span></td></tr>
-    <tr><td><span lang="ru">Зілля</span><span lang="en">Zillia</span></td><td><span lang="ru">знахарка</span><span lang="en">healer</span></td><td class="n">95</td><td class="n">5.2</td><td><span lang="ru">Дробовик</span><span lang="en">Shotgun</span></td><td><span lang="ru">Круг исцеления на 10 с · 24 с</span><span lang="en">Healing circle for 10 s · 24 s</span></td></tr>
-    <tr><td><span lang="ru">Іскра</span><span lang="en">Iskra</span></td><td><span lang="ru">технарь</span><span lang="en">technician</span></td><td class="n">90</td><td class="n">5.2</td><td><span lang="ru">Пистолет-пулемёт</span><span lang="en">SMG</span></td><td><span lang="ru">Турель «Джура», взлом щитков · 36 с</span><span lang="en">“Dzhura” turret, panel hacking · 36 s</span></td></tr>
-  </table></div>
-
-  <h3 lang="ru">Оружие</h3><h3 lang="en">Weapons</h3>
-  <div class="tablewrap"><table>
-    <tr><th lang="ru">Оружие</th><th lang="en">Weapon</th><th lang="ru">Магазин</th><th lang="en">Magazine</th><th lang="ru">Урон</th><th lang="en">Damage</th><th lang="ru">Выстр./с</th><th lang="en">Rate/s</th><th lang="ru">Дальность</th><th lang="en">Range</th></tr>
-    <tr><td><span lang="ru">Автомат</span><span lang="en">Assault rifle</span></td><td class="n">30</td><td class="n">13</td><td class="n">9.5</td><td class="n">19</td></tr>
-    <tr><td><span lang="ru">Пулемёт</span><span lang="en">Machine gun</span></td><td class="n">100</td><td class="n">13</td><td class="n">11</td><td class="n">19</td></tr>
-    <tr><td><span lang="ru">Дробовик</span><span lang="en">Shotgun</span></td><td class="n">8</td><td class="n">9 × 8</td><td class="n">1.7</td><td class="n">11.5</td></tr>
-    <tr><td><span lang="ru">Пистолет-пулемёт</span><span lang="en">SMG</span></td><td class="n">40</td><td class="n">8.5</td><td class="n">13</td><td class="n">15</td></tr>
-  </table></div>
-
-  <h3 lang="ru">Свойства игрока</h3><h3 lang="en">Player properties</h3>
-  <div class="tablewrap"><table>
-    <tr><th lang="ru">Свойство</th><th lang="en">Property</th><th lang="ru">Что меняет</th><th lang="en">What changes it</th><th lang="ru">Обратная связь</th><th lang="en">Feedback</th></tr>
-    <tr><td><span lang="ru">Здоровье</span><span lang="en">Health</span></td><td><span lang="ru">Атаки мутантов, аномалии, огонь своих; аптечки, круг Зілля</span><span lang="en">Mutant attacks, anomalies, friendly fire; medkits, Zillia’s circle</span></td><td><span lang="ru">Полоса HP, красная виньетка при ранении и низком здоровье</span><span lang="en">HP bar, red vignette on hit and at low health</span></td></tr>
-    <tr><td><span lang="ru">Патроны в магазине</span><span lang="en">Ammo in magazine</span></td><td><span lang="ru">Стрельба, перезарядка, ящик с припасами</span><span lang="en">Shooting, reloading, supply crate</span></td><td><span lang="ru">Счётчик краснеет при остатке меньше 25%; полоса активной перезарядки у прицела</span><span lang="en">Counter turns red below 25%; active reload bar by the crosshair</span></td></tr>
-    <tr><td><span lang="ru">Умение</span><span lang="en">Ability</span></td><td><span lang="ru">Использование, ящик с припасами</span><span lang="en">Use, supply crate</span></td><td><span lang="ru">Золотая полоса и таймер</span><span lang="en">Gold bar and timer</span></td></tr>
-    <tr><td><span lang="ru">Гайки / гранаты</span><span lang="en">Nuts / grenades</span></td><td><span lang="ru">Старт: 12 гаек, 4 гранаты; ящик +8 / +2</span><span lang="en">Start: 12 nuts, 4 grenades; crate +8 / +2</span></td><td><span lang="ru">Счётчик внизу слева</span><span lang="en">Counter bottom left</span></td></tr>
-    <tr><td><span lang="ru">Присед</span><span lang="en">Crouch</span></td><td><span lang="ru">Клавиша X; ИИ сам</span><span lang="en">X key; AI on its own</span></td><td><span lang="ru">Поза и шаг бойца</span><span lang="en">Character pose and gait</span></td></tr>
-    <tr><td><span lang="ru">Прокачка, база, крафт</span><span lang="en">Levelling, base, crafting</span></td><td colspan="1"><span lang="ru">Опыт, постройки, материалы</span><span lang="en">Experience, buildings, materials</span></td><td><span class="status plan" lang="ru">план</span><span class="status plan" lang="en">planned</span></td></tr>
-  </table></div>
-
-  <h3 lang="ru">Прогрессия</h3><h3 lang="en">Progression</h3>
-  <p lang="ru">Прокачка бойцов, постройка и улучшение базы, крафт и модификация оружия <span class="status plan">план</span>. Оружие можно подбирать и менять на уровне <span class="status plan">план</span>. Поведение напарников с ИИ уже устраивает; будет меняться по мере добавления и удаления фич.</p>
-  <p lang="en">Character levelling, base building and upgrades, weapon crafting and modification <span class="status plan">planned</span>. Weapons can be picked up and swapped on a level <span class="status plan">planned</span>. AI teammate behaviour is already good; it will evolve as features are added or removed.</p>
+<h2><span class="num">06</span><span lang="ru">Игрок</span><span lang="uk">Гравець</span><span lang="en">Player definition</span></h2>
+<div class="stitch"></div>
+<p lang="ru">Игрок управляет одним бойцом отряда — ведущим — и в любой момент переключается на другого (1–4). Остальными управляет ИИ: они следуют за ведущим или держат позицию по приказу.</p><p lang="uk">Гравець керує одним бійцем загону — ведучим — і будь-коли перемикається на іншого (1–4). Рештою керує ШІ: вони йдуть за ведучим або тримають позицію за наказом.</p>
+<p lang="en">The player controls one squad member, the lead, and can switch to another at any time (1–4). The rest are AI-controlled: they follow the lead or hold position on command.</p>
+<div class="tablewrap"><table>
+<tr><th lang="ru">Боец</th><th lang="uk">Боєць</th><th lang="en">Character</th><th lang="ru">Роль</th><th lang="uk">Роль</th><th lang="en">Role</th><th lang="ru">Здоровье</th><th lang="uk">Здоров'я</th><th lang="en">Health</th><th lang="ru">Скорость</th><th lang="uk">Швидкість</th><th lang="en">Speed</th><th lang="ru">Оружие</th><th lang="uk">Зброя</th><th lang="en">Weapon</th><th lang="ru">Умение (Q), перезарядка</th><th lang="uk">Вміння (Q), перезарядка</th><th lang="en">Ability (Q), cooldown</th></tr>
+<tr><td><span lang="ru">Сотник</span><span lang="uk">Сотник</span><span lang="en">Sotnyk</span></td><td><span lang="ru">командир</span><span lang="uk">командир</span><span lang="en">commander</span></td><td class="n">110</td><td class="n">5</td><td><span lang="ru">Автомат</span><span lang="uk">Автомат</span><span lang="en">Assault rifle</span></td><td><span lang="ru">«Вогонь!»: +50% урона отряду на 8 с · 30 с</span><span lang="uk">«Вогонь!»: +50% шкоди загону на 8 с · 30 с</span><span lang="en">“Fire!”: +50% squad damage for 8 s · 30 s</span></td></tr>
+<tr><td><span lang="ru">Гармаш</span><span lang="uk">Гармаш</span><span lang="en">Harmash</span></td><td><span lang="ru">пулемётчик</span><span lang="uk">кулеметник</span><span lang="en">machine gunner</span></td><td class="n">145</td><td class="n">4.4</td><td><span lang="ru">Пулемёт</span><span lang="uk">Кулемет</span><span lang="en">Machine gun</span></td><td><span lang="ru">«Лють»: 6 с без перезарядки · 34 с</span><span lang="uk">«Лють»: 6 с без перезаряджання · 34 с</span><span lang="en">“Fury”: 6 s without reloading · 34 s</span></td></tr>
+<tr><td><span lang="ru">Зілля</span><span lang="uk">Зілля</span><span lang="en">Zillia</span></td><td><span lang="ru">знахарка</span><span lang="uk">знахарка</span><span lang="en">healer</span></td><td class="n">95</td><td class="n">5.2</td><td><span lang="ru">Дробовик</span><span lang="uk">Дробовик</span><span lang="en">Shotgun</span></td><td><span lang="ru">Круг исцеления на 10 с · 24 с</span><span lang="uk">Коло зцілення на 10 с · 24 с</span><span lang="en">Healing circle for 10 s · 24 s</span></td></tr>
+<tr><td><span lang="ru">Іскра</span><span lang="uk">Іскра</span><span lang="en">Iskra</span></td><td><span lang="ru">технарь</span><span lang="uk">технар</span><span lang="en">technician</span></td><td class="n">90</td><td class="n">5.2</td><td><span lang="ru">Пистолет-пулемёт</span><span lang="uk">Пістолет-кулемет</span><span lang="en">SMG</span></td><td><span lang="ru">Турель «Джура», взлом щитков · 36 с</span><span lang="uk">Турель «Джура», злам щитків · 36 с</span><span lang="en">“Dzhura” turret, panel hacking · 36 s</span></td></tr>
+</table></div>
+<h3 lang="ru">Оружие</h3><h3 lang="uk">Зброя</h3><h3 lang="en">Weapons</h3>
+<div class="tablewrap"><table>
+<tr><th lang="ru">Оружие</th><th lang="uk">Зброя</th><th lang="en">Weapon</th><th lang="ru">Магазин</th><th lang="uk">Магазин</th><th lang="en">Magazine</th><th lang="ru">Урон</th><th lang="uk">Шкода</th><th lang="en">Damage</th><th lang="ru">Выстр./с</th><th lang="uk">Постр./с</th><th lang="en">Rate/s</th><th lang="ru">Дальность</th><th lang="uk">Дальність</th><th lang="en">Range</th></tr>
+<tr><td><span lang="ru">Автомат</span><span lang="uk">Автомат</span><span lang="en">Assault rifle</span></td><td class="n">30</td><td class="n">13</td><td class="n">9.5</td><td class="n">19</td></tr>
+<tr><td><span lang="ru">Пулемёт</span><span lang="uk">Кулемет</span><span lang="en">Machine gun</span></td><td class="n">100</td><td class="n">13</td><td class="n">11</td><td class="n">19</td></tr>
+<tr><td><span lang="ru">Дробовик</span><span lang="uk">Дробовик</span><span lang="en">Shotgun</span></td><td class="n">8</td><td class="n">9 × 8</td><td class="n">1.7</td><td class="n">11.5</td></tr>
+<tr><td><span lang="ru">Пистолет-пулемёт</span><span lang="uk">Пістолет-кулемет</span><span lang="en">SMG</span></td><td class="n">40</td><td class="n">8.5</td><td class="n">13</td><td class="n">15</td></tr>
+</table></div>
+<h3 lang="ru">Свойства игрока</h3><h3 lang="uk">Властивості гравця</h3><h3 lang="en">Player properties</h3>
+<div class="tablewrap"><table>
+<tr><th lang="ru">Свойство</th><th lang="uk">Властивість</th><th lang="en">Property</th><th lang="ru">Что меняет</th><th lang="uk">Що змінює</th><th lang="en">What changes it</th><th lang="ru">Обратная связь</th><th lang="uk">Зворотний зв'язок</th><th lang="en">Feedback</th></tr>
+<tr><td><span lang="ru">Здоровье</span><span lang="uk">Здоров'я</span><span lang="en">Health</span></td><td><span lang="ru">Атаки мутантов, аномалии, огонь своих; аптечки, круг Зілля</span><span lang="uk">Атаки мутантів, аномалії, вогонь своїх; аптечки, коло Зілля</span><span lang="en">Mutant attacks, anomalies, friendly fire; medkits, Zillia’s circle</span></td><td><span lang="ru">Полоса HP, красная виньетка при ранении и низком здоровье</span><span lang="uk">Смуга HP, червона віньєтка при пораненні та низькому здоров'ї</span><span lang="en">HP bar, red vignette on hit and at low health</span></td></tr>
+<tr><td><span lang="ru">Патроны в магазине</span><span lang="uk">Набої в магазині</span><span lang="en">Ammo in magazine</span></td><td><span lang="ru">Стрельба, перезарядка, ящик с припасами</span><span lang="uk">Стрільба, перезаряджання, ящик із припасами</span><span lang="en">Shooting, reloading, supply crate</span></td><td><span lang="ru">Счётчик краснеет при остатке меньше 25%; полоса активной перезарядки у прицела</span><span lang="uk">Лічильник червоніє, коли лишається менше 25%; смуга активного перезаряджання біля прицілу</span><span lang="en">Counter turns red below 25%; active reload bar by the crosshair</span></td></tr>
+<tr><td><span lang="ru">Умение</span><span lang="uk">Вміння</span><span lang="en">Ability</span></td><td><span lang="ru">Использование, ящик с припасами</span><span lang="uk">Використання, ящик із припасами</span><span lang="en">Use, supply crate</span></td><td><span lang="ru">Золотая полоса и таймер</span><span lang="uk">Золота смуга й таймер</span><span lang="en">Gold bar and timer</span></td></tr>
+<tr><td><span lang="ru">Гайки / гранаты</span><span lang="uk">Гайки / гранати</span><span lang="en">Nuts / grenades</span></td><td><span lang="ru">Старт: 12 гаек, 4 гранаты; ящик +8 / +2</span><span lang="uk">Старт: 12 гайок, 4 гранати; ящик +8 / +2</span><span lang="en">Start: 12 nuts, 4 grenades; crate +8 / +2</span></td><td><span lang="ru">Счётчик внизу слева</span><span lang="uk">Лічильник унизу ліворуч</span><span lang="en">Counter bottom left</span></td></tr>
+<tr><td><span lang="ru">Присед</span><span lang="uk">Присідання</span><span lang="en">Crouch</span></td><td><span lang="ru">Клавиша X; ИИ сам</span><span lang="uk">Клавіша X; ШІ сам</span><span lang="en">X key; AI on its own</span></td><td><span lang="ru">Поза и шаг бойца</span><span lang="uk">Поза й хода бійця</span><span lang="en">Character pose and gait</span></td></tr>
+<tr><td><span lang="ru">Прокачка, база, крафт</span><span lang="uk">Прокачування, база, крафт</span><span lang="en">Levelling, base, crafting</span></td><td colspan="1"><span lang="ru">Опыт, постройки, материалы</span><span lang="uk">Досвід, будівлі, матеріали</span><span lang="en">Experience, buildings, materials</span></td><td><span class="status plan" lang="ru">план</span><span class="status plan" lang="uk">план</span><span class="status plan" lang="en">planned</span></td></tr>
+</table></div>
+<h3 lang="ru">Прогрессия</h3><h3 lang="uk">Прогресія</h3><h3 lang="en">Progression</h3>
+<p lang="ru">Прокачка бойцов, постройка и улучшение базы, крафт и модификация оружия <span class="status plan">план</span>. Оружие можно подбирать и менять на уровне <span class="status plan">план</span>. Поведение напарников с ИИ уже устраивает; будет меняться по мере добавления и удаления фич.</p><p lang="uk">Прокачування бійців, будівництво та покращення бази, крафт і модифікація зброї <span class="status plan">план</span>. Зброю можна підбирати й міняти на рівні <span class="status plan">план</span>. Поведінка напарників зі ШІ вже влаштовує; змінюватиметься в міру додавання й видалення фіч.</p>
+<p lang="en">Character levelling, base building and upgrades, weapon crafting and modification <span class="status plan">planned</span>. Weapons can be picked up and swapped on a level <span class="status plan">planned</span>. AI teammate behaviour is already good; it will evolve as features are added or removed.</p>
 </section>
-
 <!-- ===== 7. REWARDS ===== -->
 <section id="rewards">
-  <h2><span class="num">07</span><span lang="ru">Награды и подбираемые предметы</span><span lang="en">Player rewards (power-ups and pick-ups)</span></h2>
-  <div class="stitch"></div>
-  <div class="tablewrap"><table>
-    <tr><th lang="ru">Предмет</th><th lang="en">Item</th><th lang="ru">Эффект</th><th lang="en">Effect</th><th lang="ru">Статус</th><th lang="en">Status</th></tr>
-    <tr><td><span lang="ru">Ящик с припасами</span><span lang="en">Supply crate</span></td><td><span lang="ru">+2 гранаты, +8 гаек, полные магазины и готовые умения у всего отряда</span><span lang="en">+2 grenades, +8 nuts, full magazines and ready abilities for the whole squad</span></td><td><span class="status done" lang="ru">есть</span><span class="status done" lang="en">done</span></td></tr>
-    <tr><td><span lang="ru">Аптечка</span><span lang="en">Medkit</span></td><td><span lang="ru">+45 здоровья всему отряду</span><span lang="en">+45 health to the whole squad</span></td><td><span class="status done" lang="ru">есть</span><span class="status done" lang="en">done</span></td></tr>
-    <tr><td><span lang="ru">Записки</span><span lang="en">Notes</span></td><td><span lang="ru">История мира и подсказки</span><span lang="en">World lore and hints</span></td><td><span class="status done" lang="ru">есть</span><span class="status done" lang="en">done</span></td></tr>
-    <tr><td><span lang="ru">Артефакты</span><span lang="en">Artifacts</span></td><td><span lang="ru">Квестовый «Папороть-цвіт»; другие артефакты с эффектами</span><span lang="en">The quest “Fern Flower”; other artifacts with effects</span></td><td><span class="status done" lang="ru">квестовый</span><span class="status done" lang="en">quest one</span> <span class="status plan" lang="ru">план</span><span class="status plan" lang="en">planned</span></td></tr>
-    <tr><td><span lang="ru">Оружие</span><span lang="en">Weapons</span></td><td><span lang="ru">Подбор и смена оружия на уровне</span><span lang="en">Pick up and swap weapons on a level</span></td><td><span class="status plan" lang="ru">план</span><span class="status plan" lang="en">planned</span></td></tr>
-    <tr><td><span lang="ru">Материалы для крафта</span><span lang="en">Crafting materials</span></td><td><span lang="ru">Крафт и модификация снаряжения, постройки на базе</span><span lang="en">Crafting and modifying gear, base buildings</span></td><td><span class="status plan" lang="ru">план</span><span class="status plan" lang="en">planned</span></td></tr>
-    <tr><td><span lang="ru">Сюжетные предметы</span><span lang="en">Story items</span></td><td><span lang="ru">Продвигают квесты и главный сюжет</span><span lang="en">Advance quests and the main story</span></td><td><span class="status plan" lang="ru">план</span><span class="status plan" lang="en">planned</span></td></tr>
-    <tr><td><span lang="ru">Расходники</span><span lang="en">Consumables</span></td><td><span lang="ru">Патроны, аптечки и прочее как отдельные предметы инвентаря</span><span lang="en">Ammo, medkits and more as separate inventory items</span></td><td><span class="status plan" lang="ru">план</span><span class="status plan" lang="en">planned</span></td></tr>
-  </table></div>
+<h2><span class="num">07</span><span lang="ru">Награды и подбираемые предметы</span><span lang="uk">Нагороди та предмети для підбирання</span><span lang="en">Player rewards (power-ups and pick-ups)</span></h2>
+<div class="stitch"></div>
+<div class="tablewrap"><table>
+<tr><th lang="ru">Предмет</th><th lang="uk">Предмет</th><th lang="en">Item</th><th lang="ru">Эффект</th><th lang="uk">Ефект</th><th lang="en">Effect</th><th lang="ru">Статус</th><th lang="uk">Статус</th><th lang="en">Status</th></tr>
+<tr><td><span lang="ru">Ящик с припасами</span><span lang="uk">Ящик із припасами</span><span lang="en">Supply crate</span></td><td><span lang="ru">+2 гранаты, +8 гаек, полные магазины и готовые умения у всего отряда</span><span lang="uk">+2 гранати, +8 гайок, повні магазини й готові вміння в усього загону</span><span lang="en">+2 grenades, +8 nuts, full magazines and ready abilities for the whole squad</span></td><td><span class="status done" lang="ru">есть</span><span class="status done" lang="uk">є</span><span class="status done" lang="en">done</span></td></tr>
+<tr><td><span lang="ru">Аптечка</span><span lang="uk">Аптечка</span><span lang="en">Medkit</span></td><td><span lang="ru">+45 здоровья всему отряду</span><span lang="uk">+45 здоров'я всьому загону</span><span lang="en">+45 health to the whole squad</span></td><td><span class="status done" lang="ru">есть</span><span class="status done" lang="uk">є</span><span class="status done" lang="en">done</span></td></tr>
+<tr><td><span lang="ru">Записки</span><span lang="uk">Записки</span><span lang="en">Notes</span></td><td><span lang="ru">История мира и подсказки</span><span lang="uk">Історія світу й підказки</span><span lang="en">World lore and hints</span></td><td><span class="status done" lang="ru">есть</span><span class="status done" lang="uk">є</span><span class="status done" lang="en">done</span></td></tr>
+<tr><td><span lang="ru">Артефакты</span><span lang="uk">Артефакти</span><span lang="en">Artifacts</span></td><td><span lang="ru">Квестовый «Папороть-цвіт»; другие артефакты с эффектами</span><span lang="uk">Квестовий «Папороть-цвіт»; інші артефакти з ефектами</span><span lang="en">The quest “Fern Flower”; other artifacts with effects</span></td><td><span class="status done" lang="ru">квестовый</span><span class="status done" lang="uk">квестовий</span><span class="status done" lang="en">quest one</span> <span class="status plan" lang="ru">план</span><span class="status plan" lang="uk">план</span><span class="status plan" lang="en">planned</span></td></tr>
+<tr><td><span lang="ru">Оружие</span><span lang="uk">Зброя</span><span lang="en">Weapons</span></td><td><span lang="ru">Подбор и смена оружия на уровне</span><span lang="uk">Підбирання й зміна зброї на рівні</span><span lang="en">Pick up and swap weapons on a level</span></td><td><span class="status plan" lang="ru">план</span><span class="status plan" lang="uk">план</span><span class="status plan" lang="en">planned</span></td></tr>
+<tr><td><span lang="ru">Материалы для крафта</span><span lang="uk">Матеріали для крафту</span><span lang="en">Crafting materials</span></td><td><span lang="ru">Крафт и модификация снаряжения, постройки на базе</span><span lang="uk">Крафт і модифікація спорядження, будівлі на базі</span><span lang="en">Crafting and modifying gear, base buildings</span></td><td><span class="status plan" lang="ru">план</span><span class="status plan" lang="uk">план</span><span class="status plan" lang="en">planned</span></td></tr>
+<tr><td><span lang="ru">Сюжетные предметы</span><span lang="uk">Сюжетні предмети</span><span lang="en">Story items</span></td><td><span lang="ru">Продвигают квесты и главный сюжет</span><span lang="uk">Просувають квести й головний сюжет</span><span lang="en">Advance quests and the main story</span></td><td><span class="status plan" lang="ru">план</span><span class="status plan" lang="uk">план</span><span class="status plan" lang="en">planned</span></td></tr>
+<tr><td><span lang="ru">Расходники</span><span lang="uk">Витратні матеріали</span><span lang="en">Consumables</span></td><td><span lang="ru">Патроны, аптечки и прочее как отдельные предметы инвентаря</span><span lang="uk">Набої, аптечки та інше як окремі предмети інвентарю</span><span lang="en">Ammo, medkits and more as separate inventory items</span></td><td><span class="status plan" lang="ru">план</span><span class="status plan" lang="uk">план</span><span class="status plan" lang="en">planned</span></td></tr>
+</table></div>
 </section>
-
 <!-- ===== 8. UI ===== -->
 <section id="ui">
-  <h2><span class="num">08</span><span lang="ru">Интерфейс и управление</span><span lang="en">User interface (UI)</span></h2>
-  <div class="stitch"></div>
-  <div class="cols">
-    <div>
-      <h3 style="margin-top:0" lang="ru">Управление</h3><h3 style="margin-top:0" lang="en">Controls</h3>
-      <div class="keys">
-        <kbd>WASD</kbd><span><span lang="ru">движение</span><span lang="en">move</span></span>
-        <kbd>X</kbd><span><span lang="ru">присесть / встать</span><span lang="en">crouch / stand</span></span>
-        <kbd><span lang="ru">Мышь / ЛКМ</span><span lang="en">Mouse / LMB</span></kbd><span><span lang="ru">прицел и огонь</span><span lang="en">aim and fire</span></span>
-        <kbd>R</kbd><span><span lang="ru">перезарядка (ещё раз в жёлтой зоне — мгновенная)</span><span lang="en">reload (again in the yellow zone for instant)</span></span>
-        <kbd>E</kbd><span><span lang="ru">действие, заварить дверь, поднять раненого</span><span lang="en">interact, weld a door, revive</span></span>
-        <kbd><span lang="ru">F / ПКМ</span><span lang="en">F / RMB</span></kbd><span><span lang="ru">бросить гайку</span><span lang="en">throw a nut</span></span>
-        <kbd>G</kbd><span><span lang="ru">граната</span><span lang="en">grenade</span></span>
-        <kbd>Q</kbd><span><span lang="ru">умение бойца</span><span lang="en">character ability</span></span>
-        <kbd>1–4</kbd><span><span lang="ru">выбрать бойца</span><span lang="en">select character</span></span>
-        <kbd>C</kbd><span><span lang="ru">отряду: стоять / за мной</span><span lang="en">squad: hold / follow</span></span>
-        <kbd>Esc</kbd><span><span lang="ru">пауза</span><span lang="en">pause</span></span>
-      </div>
-    </div>
-    <div>
-      <h3 style="margin-top:0" lang="ru">Экран боя</h3><h3 style="margin-top:0" lang="en">Combat HUD</h3>
-      <ul lang="ru">
-        <li>Слева внизу: портрет ведущего, здоровье, патроны, оружие, умение, гайки и гранаты.</li>
-        <li>Внизу по центру: карточки четырёх бойцов (здоровье, умение, «Поранено» / «Тримає позицію»).</li>
-        <li>Справа внизу: круглый радар с картой и детектор аномалий.</li>
-        <li>Слева вверху: текущая задача и шкала обороны.</li>
-        <li>Рация с репликами бойцов, подсказка «E» у объектов, полоса здоровья босса.</li>
-      </ul>
-      <ul lang="en">
-        <li>Bottom left: lead portrait, health, ammo, weapon, ability, nuts and grenades.</li>
-        <li>Bottom centre: cards for all four characters (health, ability, “Downed” / “Holding”).</li>
-        <li>Bottom right: round radar map and anomaly detector.</li>
-        <li>Top left: current objective and defence timer.</li>
-        <li>Radio chatter, “E” prompts at objects, boss health bar.</li>
-      </ul>
-    </div>
-  </div>
-  <h3 lang="ru">Планируемые экраны</h3><h3 lang="en">Planned screens</h3>
-  <p lang="ru">Настройки, переназначение клавиш, выбор языка, экран персонажа, инвентарь, меню базы и другие элементы, которые будут определены по ходу прототипирования <span class="status plan">план</span>. Поддержка геймпада не планируется.</p>
-  <p lang="en">Settings, key rebinding, language selection, character screen, inventory, base menu and other elements to be defined during prototyping <span class="status plan">planned</span>. Gamepad support is not planned.</p>
+<h2><span class="num">08</span><span lang="ru">Интерфейс и управление</span><span lang="uk">Інтерфейс і керування</span><span lang="en">User interface (UI)</span></h2>
+<div class="stitch"></div>
+<div class="cols">
+<div>
+<h3 lang="ru" style="margin-top:0">Управление</h3><h3 lang="uk" style="margin-top:0">Керування</h3><h3 lang="en" style="margin-top:0">Controls</h3>
+<div class="keys">
+<kbd>WASD</kbd><span><span lang="ru">движение</span><span lang="uk">рух</span><span lang="en">move</span></span>
+<kbd>X</kbd><span><span lang="ru">присесть / встать</span><span lang="uk">присісти / встати</span><span lang="en">crouch / stand</span></span>
+<kbd><span lang="ru">Мышь / ЛКМ</span><span lang="uk">Миша / ЛКМ</span><span lang="en">Mouse / LMB</span></kbd><span><span lang="ru">прицел и огонь</span><span lang="uk">приціл і вогонь</span><span lang="en">aim and fire</span></span>
+<kbd>R</kbd><span><span lang="ru">перезарядка (ещё раз в жёлтой зоне — мгновенная)</span><span lang="uk">перезаряджання (ще раз у жовтій зоні — миттєве)</span><span lang="en">reload (again in the yellow zone for instant)</span></span>
+<kbd>E</kbd><span><span lang="ru">действие, заварить дверь, поднять раненого</span><span lang="uk">дія, заварити двері, підняти пораненого</span><span lang="en">interact, weld a door, revive</span></span>
+<kbd><span lang="ru">F / ПКМ</span><span lang="uk">F / ПКМ</span><span lang="en">F / RMB</span></kbd><span><span lang="ru">бросить гайку</span><span lang="uk">кинути гайку</span><span lang="en">throw a nut</span></span>
+<kbd>G</kbd><span><span lang="ru">граната</span><span lang="uk">граната</span><span lang="en">grenade</span></span>
+<kbd>Q</kbd><span><span lang="ru">умение бойца</span><span lang="uk">вміння бійця</span><span lang="en">character ability</span></span>
+<kbd>1–4</kbd><span><span lang="ru">выбрать бойца</span><span lang="uk">обрати бійця</span><span lang="en">select character</span></span>
+<kbd>C</kbd><span><span lang="ru">отряду: стоять / за мной</span><span lang="uk">загону: стояти / за мною</span><span lang="en">squad: hold / follow</span></span>
+<kbd>Esc</kbd><span><span lang="ru">пауза</span><span lang="uk">пауза</span><span lang="en">pause</span></span>
+</div>
+</div>
+<div>
+<h3 lang="ru" style="margin-top:0">Экран боя</h3><h3 lang="uk" style="margin-top:0">Екран бою</h3><h3 lang="en" style="margin-top:0">Combat HUD</h3>
+<ul lang="ru">
+<li>Слева внизу: портрет ведущего, здоровье, патроны, оружие, умение, гайки и гранаты.</li>
+<li>Внизу по центру: карточки четырёх бойцов (здоровье, умение, «Поранено» / «Тримає позицію»).</li>
+<li>Справа внизу: круглый радар с картой и детектор аномалий.</li>
+<li>Слева вверху: текущая задача и шкала обороны.</li>
+<li>Рация с репликами бойцов, подсказка «E» у объектов, полоса здоровья босса.</li>
+</ul><ul lang="uk">
+<li>Ліворуч унизу: портрет ведучого, здоров'я, набої, зброя, вміння, гайки й гранати.</li>
+<li>Унизу по центру: картки чотирьох бійців (здоров'я, вміння, «Поранено» / «Тримає позицію»).</li>
+<li>Праворуч унизу: круглий радар із мапою та детектор аномалій.</li>
+<li>Ліворуч угорі: поточне завдання й шкала оборони.</li>
+<li>Рація з репліками бійців, підказка «E» біля об'єктів, смуга здоров'я боса.</li>
+</ul>
+<ul lang="en">
+<li>Bottom left: lead portrait, health, ammo, weapon, ability, nuts and grenades.</li>
+<li>Bottom centre: cards for all four characters (health, ability, “Downed” / “Holding”).</li>
+<li>Bottom right: round radar map and anomaly detector.</li>
+<li>Top left: current objective and defence timer.</li>
+<li>Radio chatter, “E” prompts at objects, boss health bar.</li>
+</ul>
+</div>
+</div>
+<h3 lang="ru">Планируемые экраны</h3><h3 lang="uk">Заплановані екрани</h3><h3 lang="en">Planned screens</h3>
+<p lang="ru">Настройки, переназначение клавиш, выбор языка, экран персонажа, инвентарь, меню базы и другие элементы, которые будут определены по ходу прототипирования <span class="status plan">план</span>. Поддержка геймпада не планируется.</p><p lang="uk">Налаштування, перепризначення клавіш, вибір мови, екран персонажа, інвентар, меню бази та інші елементи, які визначимо в процесі прототипування <span class="status plan">план</span>. Підтримка геймпада не планується.</p>
+<p lang="en">Settings, key rebinding, language selection, character screen, inventory, base menu and other elements to be defined during prototyping <span class="status plan">planned</span>. Gamepad support is not planned.</p>
 </section>
-
 <!-- ===== OPEN QUESTIONS ===== -->
 <section id="open">
-  <h2><span class="num">09</span><span lang="ru">Открытые вопросы</span><span lang="en">Open questions</span></h2>
-  <div class="stitch"></div>
-  <div lang="ru"><ul>
-    <li>Окончательное название игры.</li>
-    <li>Формат кооператива: сколько игроков, каждый за своего бойца или иначе.</li>
-    <li>Правила режима выживания и чем отличаются уровни сложности.</li>
-    <li>Главный сюжет и как побочные квесты вроде «Хутора Вільшанка» с ним связаны.</li>
-    <li>Устройство базы: постройки, ресурсы, улучшения.</li>
-    <li>Какие задачи дают частичное поражение и что оно означает для игрока.</li>
-    <li>Язык интерфейса и локализация в релизе.</li>
-  </ul></div>
-  <div lang="en"><ul>
-    <li>Final game title.</li>
-    <li>Co-op format: how many players, each controlling one squad member or otherwise.</li>
-    <li>Survival mode rules and how difficulty levels differ.</li>
-    <li>The main story and how side quests like “Vilshanka Farmstead” connect to it.</li>
-    <li>Base design: buildings, resources, upgrades.</li>
-    <li>Which objectives cause partial defeat and what it means for the player.</li>
-    <li>Interface language and localisation at release.</li>
-  </ul></div>
+<h2><span class="num">09</span><span lang="ru">Открытые вопросы</span><span lang="uk">Відкриті питання</span><span lang="en">Open questions</span></h2>
+<div class="stitch"></div>
+<div lang="ru"><ul>
+<li>Окончательное название игры.</li>
+<li>Формат кооператива: сколько игроков, каждый за своего бойца или иначе.</li>
+<li>Правила режима выживания и чем отличаются уровни сложности.</li>
+<li>Главный сюжет и как побочные квесты вроде «Хутора Вільшанка» с ним связаны.</li>
+<li>Устройство базы: постройки, ресурсы, улучшения.</li>
+<li>Какие задачи дают частичное поражение и что оно означает для игрока.</li>
+<li>Язык интерфейса и локализация в релизе.</li>
+</ul></div><div lang="uk"><ul>
+<li>Остаточна назва гри.</li>
+<li>Формат кооперативу: скільки гравців, кожен за свого бійця чи інакше.</li>
+<li>Правила режиму виживання і чим відрізняються рівні складності.</li>
+<li>Головний сюжет і як побічні квести на кшталт «Хутора Вільшанка» з ним пов'язані.</li>
+<li>Устрій бази: будівлі, ресурси, покращення.</li>
+<li>Які завдання дають часткову поразку і що вона означає для гравця.</li>
+<li>Мова інтерфейсу та локалізація в релізі.</li>
+</ul></div>
+<div lang="en"><ul>
+<li>Final game title.</li>
+<li>Co-op format: how many players, each controlling one squad member or otherwise.</li>
+<li>Survival mode rules and how difficulty levels differ.</li>
+<li>The main story and how side quests like “Vilshanka Farmstead” connect to it.</li>
+<li>Base design: buildings, resources, upgrades.</li>
+<li>Which objectives cause partial defeat and what it means for the player.</li>
+<li>Interface language and localisation at release.</li>
+</ul></div>
 </section>
-
 <footer>
-  <span lang="ru">GDD по шаблону Unity Game Design Document. Прототип «Полин», состояние на декабрь 2026.</span>
-  <span lang="en">GDD based on the Unity Game Design Document template. “Polyn” prototype, as of December 2026.</span>
+<span lang="ru">GDD по шаблону Unity Game Design Document. Прототип «Полин», состояние на декабрь 2026.</span><span lang="uk">GDD за шаблоном Unity Game Design Document. Прототип «Полин», стан на грудень 2026.</span>
+<span lang="en">GDD based on the Unity Game Design Document template. “Polyn” prototype, as of December 2026.</span>
 </footer>
-
-<script type="module">
-  import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";
-  mermaid.initialize({ startOnLoad: false, theme: "base", themeVariables: {
-    background: "#161a13", primaryColor: "#22281c", primaryTextColor: "#e6dec4", primaryBorderColor: "#9ea880",
-    lineColor: "#edb545", secondaryColor: "#2a3123", tertiaryColor: "#161a13", fontFamily: "PT Sans Narrow, sans-serif", fontSize: "17px" }, flowchart: { useMaxWidth: false } });
+<script>
+  let mermaidP = null;
+  function getMermaid() {
+    if (!mermaidP) mermaidP = import("https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs").then(m => {
+      const mermaid = m.default;
+      mermaid.initialize({ startOnLoad: false, theme: "base", themeVariables: {
+        background: "#161a13", primaryColor: "#22281c", primaryTextColor: "#e6dec4", primaryBorderColor: "#9ea880",
+        lineColor: "#edb545", secondaryColor: "#2a3123", tertiaryColor: "#161a13", fontFamily: "PT Sans Narrow, sans-serif", fontSize: "17px" }, flowchart: { useMaxWidth: false } });
+      return mermaid;
+    });
+    return mermaidP;
+  }
   async function draw(l) {
     const el = document.querySelector('.mermaid[lang="' + l + '"]');
-    if (el && !el.dataset.processed) await mermaid.run({ nodes: [el] });
+    if (!el || el.dataset.processed) return;
+    try { const mermaid = await getMermaid(); await mermaid.run({ nodes: [el] }); } catch (e) { console.warn("flowchart", e); }
   }
   function setLang(l) {
     document.body.className = l; document.documentElement.lang = l;
@@ -496,8 +552,8 @@ flowchart TB
   document.querySelectorAll(".langs button").forEach(b => b.addEventListener("click", () => setLang(b.dataset.l)));
   let start = new URLSearchParams(location.search).get("lang");
   if (!start) { try { start = localStorage.getItem("polyn-lang"); } catch (e) {} }
-  if (!start) start = (navigator.language || "ru").toLowerCase().startsWith("en") ? "en" : "ru";
-  setLang(start === "en" ? "en" : "ru");
+  if (!start) { const n = (navigator.language || "ru").toLowerCase(); start = n.startsWith("en") ? "en" : n.startsWith("uk") ? "uk" : "ru"; }
+  setLang(["ru", "uk", "en"].includes(start) ? start : "ru");
 </script>
 </body>
 </html>
