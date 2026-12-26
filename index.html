@@ -68,7 +68,7 @@
   .keys { display: grid; grid-template-columns: max-content 1fr; gap: 8px 18px; }
   kbd { font: 600 15px "Oswald", sans-serif; background: #22281c; border: 1px solid #3a4430; border-bottom-width: 3px; padding: 2px 9px; color: var(--bone); white-space: nowrap; }
   .flow { background: var(--panel); border: 1px solid var(--line); padding: 20px; overflow-x: auto; }
-  .flow .mermaid { min-width: 760px; }
+  .flow .mermaid { display: flex; justify-content: center; margin: 0; }
   .quote { border-left: 3px solid var(--gold); padding: 6px 0 6px 18px; font-size: 22px; color: var(--bone); margin: 18px 0 24px; max-width: 880px; }
   footer { padding: 40px 8vw; color: var(--moss); font-size: 16px; }
   @media (max-width: 720px) { .bar nav { display: none; } h2 { font-size: 32px; } section { padding: 60px 6vw; } }
@@ -280,7 +280,7 @@
   <h3 lang="ru">Блок-схема</h3><h3 lang="en">Game flowchart</h3>
   <div class="flow">
     <pre class="mermaid" lang="ru">
-flowchart LR
+flowchart TB
   M["1. Меню"] -->|До Зони| P["3. Вылазка"]
   M -->|Вийти| Q(["Выход"])
   P --> S1["Хутор"] --> S2["Взлом ворот"] --> S3["Генератор"] --> S4["Оборона 60 с"] --> S5["Артефакт"] --> S6["Болото и Лесовик"] --> V{"4. Весь отряд у буса?"}
@@ -297,7 +297,7 @@ flowchart LR
   E -->|До меню| M
     </pre>
     <pre class="mermaid" lang="en">
-flowchart LR
+flowchart TB
   M["1. Menu"] -->|To the Zone| P["3. Run"]
   M -->|Quit| Q(["Exit"])
   P --> S1["Farmstead"] --> S2["Hack the gate"] --> S3["Generator"] --> S4["Hold 60 s"] --> S5["Artifact"] --> S6["Swamp and Lisovyk"] --> V{"4. Whole squad at the van?"}
@@ -481,7 +481,7 @@ flowchart LR
   import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";
   mermaid.initialize({ startOnLoad: false, theme: "base", themeVariables: {
     background: "#161a13", primaryColor: "#22281c", primaryTextColor: "#e6dec4", primaryBorderColor: "#9ea880",
-    lineColor: "#edb545", secondaryColor: "#2a3123", tertiaryColor: "#161a13", fontFamily: "PT Sans Narrow, sans-serif", fontSize: "17px" } });
+    lineColor: "#edb545", secondaryColor: "#2a3123", tertiaryColor: "#161a13", fontFamily: "PT Sans Narrow, sans-serif", fontSize: "17px" }, flowchart: { useMaxWidth: false } });
   async function draw(l) {
     const el = document.querySelector('.mermaid[lang="' + l + '"]');
     if (el && !el.dataset.processed) await mermaid.run({ nodes: [el] });
